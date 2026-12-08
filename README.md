@@ -7,10 +7,10 @@
 
 - GitHubアカウント: totoworks
 - リポジトリ名: lol-counter（Public）
-- 公開URL: https://totoworks.github.io/lol-counter/
+- 公開URL: https://lolcounter-jp.github.io/lol-counter/
 
 ※リポジトリ名を変えた場合は、index.html・各チャンピオンページの og:image、
-sitemap.xml、robots.txt に書かれている `https://totoworks.github.io/lol-counter/`
+sitemap.xml、robots.txt に書かれている `https://lolcounter-jp.github.io/lol-counter/`
 の部分を新しいURLに置き換えてください（ページ同士のリンクは相対パスなので置き換え不要です）。
 
 ## GitHubへの上げ方
@@ -20,12 +20,12 @@ sitemap.xml、robots.txt に書かれている `https://totoworks.github.io/lol-
    （index.html がリポジトリ直下に来る形。フォルダごと入れないこと）
 3. リポジトリの Settings → Pages → Build and deployment で
    Source: Deploy from a branch / Branch: main / フォルダ: / (root) を選んで Save
-4. 数分後に https://totoworks.github.io/lol-counter/ で公開されます
+4. 数分後に https://lolcounter-jp.github.io/lol-counter/ で公開されます
 
 ## Google Search Console（公開後）
 
 1. Search Consoleで「URLプレフィックス」プロパティを新規追加し、
-   https://totoworks.github.io/lol-counter/ を入力
+   https://lolcounter-jp.github.io/lol-counter/ を入力
 2. 所有権の確認は「HTMLタグ」方式を選択。発行された確認タグ（metaタグ）を
    index.html の <head> 内に入れて再アップロードする
    ※現在 index.html に入っている確認タグは旧muse.ai公開用のものなので、
