@@ -81,6 +81,31 @@
       }
       .rule span{ width:8px; height:8px; background:var(--gold); transform:rotate(45deg); flex:none; }
 
+      /* ---------- 表示タブ ---------- */
+      [hidden]{ display:none !important; }
+      .view-tabs{
+        position:relative; z-index:2; display:flex; gap:8px;
+        max-width:560px; margin:20px auto 0; padding:0 20px;
+      }
+      .view-tab{
+        flex:1 1 0; min-height:54px; padding:10px 12px;
+        font-size:16px; font-weight:700; letter-spacing:.06em;
+        color:var(--body); background:rgba(1,10,19,.88);
+        border:1px solid #2b4a63; border-radius:2px;
+        clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+        transition:color .15s, border-color .15s, background .15s;
+        -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+      }
+      .view-tab:hover,.view-tab:focus-visible{ color:var(--gold-hi); border-color:var(--gold); outline:none; }
+      .view-tab.active{
+        color:#0a1420; background:linear-gradient(180deg,#e8cf9a,var(--gold));
+        border-color:var(--gold-hi);
+      }
+      body[data-view="versus"] .hero-inner{ padding-bottom:6px; }
+      body[data-view="versus"] .hero .lead,
+      body[data-view="versus"] .hero .rule{ display:none; }
+      body[data-view="versus"] .versus{ margin-top:18px; }
+
       /* ---------- 検索・フィルター ---------- */
       .controls{
         position:relative; z-index:1; max-width:1080px; margin:0 auto;
@@ -348,7 +373,11 @@
         <p class="lead">チャンピオンを選ぶと、苦手なカウンターと有利な相手が分かります。さらに「カウンターされる弱い側」と「カウンターする強い側」、両方の立ち回りまで解説します。</p>
         <div class="rule"><span></span></div>
       </div>
-      <div class="controls">
+      <nav class="view-tabs" role="tablist" aria-label="表示切り替え">
+        <button type="button" class="view-tab active" id="tab-list" role="tab" aria-selected="true" aria-controls="list-panel" data-view-tab="list">チャンピオン一覧</button>
+        <button type="button" class="view-tab" id="tab-versus" role="tab" aria-selected="false" aria-controls="versus-panel" data-view-tab="versus" tabindex="-1">対面チェック</button>
+      </nav>
+      <div class="controls" id="list-controls">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
           <input id="search" type="search" placeholder="チャンピオン名で検索（例：ヤスオ、yasuo）" aria-label="チャンピオン名で検索" />
@@ -362,7 +391,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="list-panel" role="tabpanel" aria-labelledby="tab-list">
       <div id="list-view">
         <div class="grid" id="grid"></div>
         <div class="empty" id="empty" hidden>条件に合うチャンピオンが見つかりませんでした。検索ワードやロールを変えてみてください。</div>
@@ -376,7 +405,7 @@
       <div class="recent-list" id="recent-list"></div>
     </section>
 
-    <section class="versus" aria-label="対面チェック">
+    <section class="versus" id="versus-panel" role="tabpanel" aria-labelledby="tab-versus" aria-label="対面チェック" hidden>
       <div class="versus-box">
         <h2>対面チェック</h2>
         <p class="sub">自分と相手を選ぶと、きついレーンかどうか・立ち回り・買うべきアイテムの候補を確認できます。</p>
@@ -389,7 +418,7 @@
       </div>
     </section>
 
-    <nav class="champ-index" aria-label="チャンピオン別カウンター解説一覧">
+    <nav class="champ-index" id="champ-index" aria-label="チャンピオン別カウンター解説一覧">
       <h2>チャンピオン別カウンター解説（全173体）</h2>
       <h3>トップ</h3>
       <p><a href="assets/champion/darius.html">ダリウスのカウンター</a><span class="sep">・</span><a href="assets/champion/garen.html">ガレンのカウンター</a><span class="sep">・</span><a href="assets/champion/renekton.html">レネクトンのカウンター</a><span class="sep">・</span><a href="assets/champion/camille.html">カミールのカウンター</a><span class="sep">・</span><a href="assets/champion/fiora.html">フィオラのカウンター</a><span class="sep">・</span><a href="assets/champion/jax.html">ジャックスのカウンター</a><span class="sep">・</span><a href="assets/champion/teemo.html">ティーモのカウンター</a><span class="sep">・</span><a href="assets/champion/sett.html">セトのカウンター</a><span class="sep">・</span><a href="assets/champion/mordekaiser.html">モルデカイザーのカウンター</a><span class="sep">・</span><a href="assets/champion/aatrox.html">アートロックスのカウンター</a><span class="sep">・</span><a href="assets/champion/yasuo.html">ヤスオのカウンター</a><span class="sep">・</span><a href="assets/champion/vayne.html">ヴェインのカウンター</a><span class="sep">・</span><a href="assets/champion/riven.html">リヴェンのカウンター</a><span class="sep">・</span><a href="assets/champion/irelia.html">イレリアのカウンター</a><span class="sep">・</span><a href="assets/champion/malphite.html">マルファイトのカウンター</a><span class="sep">・</span><a href="assets/champion/nasus.html">ナサスのカウンター</a><span class="sep">・</span><a href="assets/champion/ornn.html">オーンのカウンター</a><span class="sep">・</span><a href="assets/champion/kayle.html">ケイルのカウンター</a><span class="sep">・</span><a href="assets/champion/gangplank.html">ガングプランクのカウンター</a><span class="sep">・</span><a href="assets/champion/illaoi.html">イラオイのカウンター</a><span class="sep">・</span><a href="assets/champion/sylas.html">サイラスのカウンター</a><span class="sep">・</span><a href="assets/champion/yone.html">ヨネのカウンター</a><span class="sep">・</span><a href="assets/champion/urgot.html">アーゴットのカウンター</a><span class="sep">・</span><a href="assets/champion/olaf.html">オラフのカウンター</a><span class="sep">・</span><a href="assets/champion/sion.html">サイオンのカウンター</a><span class="sep">・</span><a href="assets/champion/singed.html">シンジドのカウンター</a><span class="sep">・</span><a href="assets/champion/drmundo.html">ドクター・ムンドのカウンター</a><span class="sep">・</span><a href="assets/champion/trundle.html">トランドルのカウンター</a><span class="sep">・</span><a href="assets/champion/yorick.html">ヨリックのカウンター</a><span class="sep">・</span><a href="assets/champion/gnar.html">ナーのカウンター</a><span class="sep">・</span><a href="assets/champion/kled.html">クレッドのカウンター</a><span class="sep">・</span><a href="assets/champion/ksante.html">カ・サンテのカウンター</a><span class="sep">・</span><a href="assets/champion/volibear.html">ボリベアのカウンター</a><span class="sep">・</span><a href="assets/champion/poppy.html">ポッピーのカウンター</a><span class="sep">・</span><a href="assets/champion/quinn.html">クインのカウンター</a><span class="sep">・</span><a href="assets/champion/jayce.html">ジェイスのカウンター</a><span class="sep">・</span><a href="assets/champion/rumble.html">ランブルのカウンター</a><span class="sep">・</span><a href="assets/champion/kennen.html">ケネンのカウンター</a><span class="sep">・</span><a href="assets/champion/vladimir.html">ブラッドミアのカウンター</a><span class="sep">・</span><a href="assets/champion/akali.html">アカリのカウンター</a><span class="sep">・</span><a href="assets/champion/gwen.html">グウェンのカウンター</a><span class="sep">・</span><a href="assets/champion/ambessa.html">アンベッサのカウンター</a><span class="sep">・</span><a href="assets/champion/zaahen.html">ザーヘンのカウンター</a><span class="sep">・</span><a href="assets/champion/aurora.html">オーロラのカウンター</a><span class="sep">・</span><a href="assets/champion/heimerdinger.html">ハイマーディンガーのカウンター</a><span class="sep">・</span><a href="assets/champion/cassiopeia.html">カシオペアのカウンター</a><span class="sep">・</span><a href="assets/champion/ryze.html">ライズのカウンター</a><span class="sep">・</span><a href="assets/champion/warwick.html">ワーウィックのカウンター</a><span class="sep">・</span><a href="assets/champion/wukong.html">ウーコンのカウンター</a><span class="sep">・</span><a href="assets/champion/jarvaniv.html">ジャーヴァンⅣのカウンター</a><span class="sep">・</span><a href="assets/champion/skarner.html">スカーナーのカウンター</a><span class="sep">・</span><a href="assets/champion/udyr.html">ウディアのカウンター</a><span class="sep">・</span><a href="assets/champion/gragas.html">グラガスのカウンター</a><span class="sep">・</span><a href="assets/champion/shyvana.html">シヴァーナのカウンター</a><span class="sep">・</span><a href="assets/champion/rengar.html">レンガーのカウンター</a><span class="sep">・</span><a href="assets/champion/briar.html">ブライアーのカウンター</a><span class="sep">・</span><a href="assets/champion/maokai.html">マオカイのカウンター</a><span class="sep">・</span><a href="assets/champion/zac.html">ザックのカウンター</a><span class="sep">・</span><a href="assets/champion/tahmkench.html">タム・ケンチのカウンター</a><span class="sep">・</span><a href="assets/champion/shen.html">シェンのカウンター</a><span class="sep">・</span><a href="assets/champion/tryndamere.html">トリンダメアのカウンター</a><span class="sep">・</span><a href="assets/champion/chogath.html">チョ＝ガスのカウンター</a></p>
@@ -4227,7 +4256,7 @@
       /* ================= 表示ロジック ================= */
       var byId = {};
       CHAMPS.forEach(function (c) { byId[c.id] = c; });
-      var state = { role: "all", q: "", favOnly: false };
+      var state = { role: "all", q: "", favOnly: false, tab: "list" };
 
       var gridEl = document.getElementById("grid");
       var emptyEl = document.getElementById("empty");
@@ -4249,6 +4278,7 @@
         if (state.q) p.set("q", state.q);
         if (state.role !== "all") p.set("role", state.role);
         if (state.favOnly) p.set("fav", "1");
+        if (state.tab === "versus") p.set("tab", "versus");
         var qs = p.toString();
         history.replaceState(null, "", qs ? "?" + qs : location.pathname);
       }
@@ -4258,6 +4288,7 @@
         if (q) { state.q = q; searchEl.value = q; }
         if (["top","jg","mid","adc","sup"].indexOf(role) !== -1) state.role = role;
         if (p.get("fav") === "1") state.favOnly = true;
+        if (p.get("tab") === "versus") state.tab = "versus";
       }
       function renderRecent() {
         var box = document.getElementById("recent");
@@ -4467,12 +4498,57 @@
       vsMe.addEventListener("change", renderVersus);
       vsFoe.addEventListener("change", renderVersus);
 
+      /* 表示タブ（チャンピオン一覧／対面チェック） */
+      var viewTabs = Array.prototype.slice.call(document.querySelectorAll("[data-view-tab]"));
+      var listControlsEl = document.getElementById("list-controls");
+      var listPanelEl = document.getElementById("list-panel");
+      var versusPanelEl = document.getElementById("versus-panel");
+      var champIndexEl = document.getElementById("champ-index");
+      function setView(view, updateUrl) {
+        state.tab = view === "versus" ? "versus" : "list";
+        var isVersus = state.tab === "versus";
+        document.body.setAttribute("data-view", state.tab);
+        listControlsEl.hidden = isVersus;
+        listPanelEl.hidden = isVersus;
+        versusPanelEl.hidden = !isVersus;
+        champIndexEl.hidden = isVersus;
+        if (isVersus) {
+          document.getElementById("recent").hidden = true;
+        } else {
+          renderRecent();
+        }
+        viewTabs.forEach(function (btn) {
+          var selected = btn.getAttribute("data-view-tab") === state.tab;
+          btn.classList.toggle("active", selected);
+          btn.setAttribute("aria-selected", String(selected));
+          btn.tabIndex = selected ? 0 : -1;
+        });
+        if (updateUrl) syncUrl();
+      }
+      viewTabs.forEach(function (btn, index) {
+        btn.addEventListener("click", function () {
+          setView(btn.getAttribute("data-view-tab"), true);
+        });
+        btn.addEventListener("keydown", function (e) {
+          var next = null;
+          if (e.key === "ArrowRight") next = viewTabs[(index + 1) % viewTabs.length];
+          else if (e.key === "ArrowLeft") next = viewTabs[(index - 1 + viewTabs.length) % viewTabs.length];
+          else if (e.key === "Home") next = viewTabs[0];
+          else if (e.key === "End") next = viewTabs[viewTabs.length - 1];
+          if (!next) return;
+          e.preventDefault();
+          setView(next.getAttribute("data-view-tab"), true);
+          next.focus();
+        });
+      });
+
       restoreUrl();
       renderRoles();
       renderFavFilter();
       renderGrid();
       renderRecent();
       renderVersus();
+      setView(state.tab, false);
     </script>
   <script data-goatcounter="https://totoworks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
