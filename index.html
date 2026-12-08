@@ -347,6 +347,30 @@
       .versus select{ flex:1 1 200px; min-height:44px; padding:8px 10px; background:#0a1420; color:var(--gold-hi); border:1px solid var(--gold-dim); border-radius:2px; font-size:15px; font-family:var(--sans); }
       .versus .vs-mark{ font-family:var(--disp); color:var(--gold); letter-spacing:.2em; }
       .versus-result{ margin-top:14px; font-size:14px; line-height:1.8; }
+      .vs-lanes{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+      .vs-lane-btn{ flex:1 1 auto; min-height:44px; padding:8px 10px; font-size:14px; font-weight:700; color:var(--body); background:#0a1420; border:1px solid #2b4a63; border-radius:2px; cursor:pointer; font-family:var(--sans); }
+      .vs-lane-btn:hover,.vs-lane-btn:focus-visible{ color:var(--gold-hi); border-color:var(--gold); outline:none; }
+      .vs-lane-btn.active{ color:#0a1420; background:linear-gradient(180deg,#e8cf9a,var(--gold)); border-color:var(--gold-hi); }
+      .vs-pickers{ display:grid; gap:14px; }
+      @media (min-width:820px){ .vs-pickers{ grid-template-columns:1fr auto 1fr; align-items:start; } }
+      .vs-picker{ border:1px solid #22364e; border-radius:3px; padding:12px; background:rgba(1,10,19,.35); min-width:0; }
+      .vs-picker-head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+      .vs-picker-head img{ width:48px; height:48px; object-fit:cover; border:1px solid var(--gold-dim); border-radius:2px; }
+      .vs-picker-label{ font-size:12px; letter-spacing:.14em; color:var(--gold); }
+      .vs-picker-name{ font-size:17px; font-weight:700; color:var(--gold-hi); line-height:1.3; }
+      .vs-search{ width:100%; box-sizing:border-box; min-height:44px; padding:8px 10px; margin-bottom:10px; background:#0a1420; color:var(--gold-hi); border:1px solid #2b4a63; border-radius:2px; font-size:15px; font-family:var(--sans); }
+      .vs-search:focus{ border-color:var(--gold); outline:none; }
+      .vs-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(68px,1fr)); gap:6px; max-height:330px; overflow-y:auto; padding-right:2px; -webkit-overflow-scrolling:touch; }
+      .vs-champ{ display:flex; flex-direction:column; align-items:center; gap:4px; min-height:78px; padding:7px 2px 5px; background:#0a1420; border:1px solid #22364e; border-radius:2px; cursor:pointer; font-family:var(--sans); }
+      .vs-champ img{ width:44px; height:44px; object-fit:cover; border-radius:2px; pointer-events:none; }
+      .vs-champ span{ font-size:11px; line-height:1.25; color:var(--body); text-align:center; word-break:break-all; pointer-events:none; }
+      .vs-champ:hover,.vs-champ:focus-visible{ border-color:var(--gold); outline:none; }
+      .vs-champ.selected{ border-color:var(--gold-hi); background:rgba(200,150,60,.18); box-shadow:inset 0 0 0 1px var(--gold); }
+      .vs-champ.selected span{ color:var(--gold-hi); font-weight:700; }
+      .vs-empty{ grid-column:1/-1; color:var(--muted); font-size:13px; padding:12px 4px; }
+      .vs-swap{ align-self:center; justify-self:center; min-width:52px; min-height:44px; padding:8px 10px; font-size:13px; font-weight:700; color:var(--gold); background:transparent; border:1px solid var(--gold-dim); border-radius:2px; cursor:pointer; font-family:var(--sans); }
+      .vs-swap:hover,.vs-swap:focus-visible{ color:var(--gold-hi); border-color:var(--gold); outline:none; }
+      .vs-count{ color:var(--muted); font-size:12px; margin:8px 0 0; }
       .versus-result a{ color:var(--gold); }
       .vs-verdict{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
       .vs-badge{ display:inline-block; font-weight:700; font-size:15px; padding:2px 14px; border-radius:2px; letter-spacing:.06em; }
@@ -409,7 +433,23 @@
       <div class="versus-box">
         <h2>対面チェック</h2>
         <p class="sub">自分と相手を選ぶと、きついレーンかどうか・立ち回り・買うべきアイテムの候補を確認できます。</p>
-        <div class="versus-row">
+        <div class="vs-lanes" id="vs-lanes" role="group" aria-label="レーンで絞り込み"></div>
+        <div class="vs-pickers">
+          <div class="vs-picker">
+            <div class="vs-picker-head"><img id="vs-me-icon" alt="" /><div><div class="vs-picker-label">自分のチャンピオン</div><div class="vs-picker-name" id="vs-me-name"></div></div></div>
+            <input class="vs-search" id="vs-me-search" type="search" placeholder="名前で検索（例：ヤスオ）" aria-label="自分のチャンピオンを名前で検索" />
+            <div class="vs-grid" id="vs-me-grid" role="listbox" aria-label="自分のチャンピオン一覧"></div>
+            <p class="vs-count" id="vs-me-count"></p>
+          </div>
+          <button type="button" class="vs-swap" id="vs-swap" aria-label="自分と相手を入れ替え">⇄ 入替</button>
+          <div class="vs-picker">
+            <div class="vs-picker-head"><img id="vs-foe-icon" alt="" /><div><div class="vs-picker-label">相手のチャンピオン</div><div class="vs-picker-name" id="vs-foe-name"></div></div></div>
+            <input class="vs-search" id="vs-foe-search" type="search" placeholder="名前で検索（例：ゼド）" aria-label="相手のチャンピオンを名前で検索" />
+            <div class="vs-grid" id="vs-foe-grid" role="listbox" aria-label="相手のチャンピオン一覧"></div>
+            <p class="vs-count" id="vs-foe-count"></p>
+          </div>
+        </div>
+        <div class="versus-row" hidden>
           <select id="vs-me" aria-label="自分のチャンピオン"></select>
           <span class="vs-mark">VS</span>
           <select id="vs-foe" aria-label="相手のチャンピオン"></select>
@@ -4495,8 +4535,69 @@
           "</div>" +
           '<p><a href="assets/champion/' + slugOf(me.en) + '.html">' + esc(me.name) + 'の解説</a> ／ <a href="assets/champion/' + slugOf(foe.en) + '.html">' + esc(foe.name) + "の解説</a></p>";
       }
-      vsMe.addEventListener("change", renderVersus);
-      vsFoe.addEventListener("change", renderVersus);
+      /* 対面チェックのキャラ選択（レーン絞り込み＋名前検索＋アイコングリッド） */
+      var vsLane = "all";
+      var vsSearch = { me: "", foe: "" };
+      var vsLaneDefs = [["all", "すべて"], ["top", "トップ"], ["jg", "ジャングル"], ["mid", "ミッド"], ["adc", "ADC"], ["sup", "サポート"], ["fav", "★ お気に入り"]];
+      function vsFiltered(side) {
+        var q = vsSearch[side].toLowerCase();
+        return sorted.filter(function (c) {
+          if (vsLane === "fav") { if (!isFav(c.id)) return false; }
+          else if (vsLane !== "all" && c.roles.indexOf(vsLane) === -1) return false;
+          if (!q) return true;
+          return c.name.toLowerCase().indexOf(q) !== -1 || c.yomi.indexOf(q) !== -1 || c.en.toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      function renderVsPicker(side) {
+        var sel = side === "me" ? vsMe : vsFoe;
+        var list = vsFiltered(side);
+        var grid = document.getElementById("vs-" + side + "-grid");
+        grid.innerHTML = list.length ? list.map(function (c) {
+          var on = String(c.id) === sel.value;
+          return '<button type="button" class="vs-champ' + (on ? " selected" : "") + '" data-vs-side="' + side + '" data-vs-id="' + c.id + '" role="option" aria-selected="' + on + '" aria-label="' + esc(c.name) + 'を選択"><img src="' + ICON + c.id + '.png" alt="" loading="lazy" onerror="this.remove()"><span>' + esc(c.name) + "</span></button>";
+        }).join("") : '<div class="vs-empty">条件に合うチャンピオンがいません。レーンや検索ワードを変えてみてください。</div>';
+        document.getElementById("vs-" + side + "-count").textContent = list.length + " 体を表示中";
+        var cur = byId[Number(sel.value)];
+        if (cur) {
+          document.getElementById("vs-" + side + "-name").textContent = cur.name;
+          var icon = document.getElementById("vs-" + side + "-icon");
+          icon.src = ICON + cur.id + ".png";
+          icon.alt = cur.name + "の公式アイコン";
+        }
+      }
+      function renderVsPickers() { renderVsPicker("me"); renderVsPicker("foe"); }
+      function renderVsLanes() {
+        document.getElementById("vs-lanes").innerHTML = vsLaneDefs.map(function (d) {
+          return '<button type="button" class="vs-lane-btn' + (vsLane === d[0] ? " active" : "") + '" data-vs-lane="' + d[0] + '" aria-pressed="' + (vsLane === d[0]) + '">' + d[1] + "</button>";
+        }).join("");
+      }
+      document.getElementById("vs-lanes").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-vs-lane]");
+        if (!b) return;
+        vsLane = b.getAttribute("data-vs-lane");
+        renderVsLanes(); renderVsPickers();
+      });
+      ["me", "foe"].forEach(function (side) {
+        document.getElementById("vs-" + side + "-search").addEventListener("input", function () {
+          vsSearch[side] = this.value.trim();
+          renderVsPicker(side);
+        });
+        document.getElementById("vs-" + side + "-grid").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-vs-id]");
+          if (!b) return;
+          var sel = side === "me" ? vsMe : vsFoe;
+          sel.value = b.getAttribute("data-vs-id");
+          renderVsPickers(); renderVersus();
+        });
+      });
+      document.getElementById("vs-swap").addEventListener("click", function () {
+        var tmp = vsMe.value; vsMe.value = vsFoe.value; vsFoe.value = tmp;
+        renderVsPickers(); renderVersus();
+      });
+      vsMe.addEventListener("change", function () { renderVsPickers(); renderVersus(); });
+      vsFoe.addEventListener("change", function () { renderVsPickers(); renderVersus(); });
+      renderVsLanes();
+      renderVsPickers();
 
       /* 表示タブ（チャンピオン一覧／対面チェック） */
       var viewTabs = Array.prototype.slice.call(document.querySelectorAll("[data-view-tab]"));
@@ -4514,6 +4615,7 @@
         champIndexEl.hidden = isVersus;
         if (isVersus) {
           document.getElementById("recent").hidden = true;
+          renderVsPickers();
         } else {
           renderRecent();
         }
