@@ -323,6 +323,20 @@
       .versus .vs-mark{ font-family:var(--disp); color:var(--gold); letter-spacing:.2em; }
       .versus-result{ margin-top:14px; font-size:14px; line-height:1.8; }
       .versus-result a{ color:var(--gold); }
+      .vs-verdict{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
+      .vs-badge{ display:inline-block; font-weight:700; font-size:15px; padding:2px 14px; border-radius:2px; letter-spacing:.06em; }
+      .vs-badge.hard{ color:#ffb4a3; border:1px solid var(--red-dim); background:rgba(224,82,61,.15); }
+      .vs-badge.mid{ color:#ffd9a0; border:1px solid #6e5220; background:rgba(200,150,60,.14); }
+      .vs-badge.even{ color:var(--body); border:1px solid #33506e; background:rgba(51,80,110,.2); }
+      .vs-badge.good{ color:#a9ecdf; border:1px solid #155e55; background:rgba(10,200,185,.12); }
+      .vs-cols{ display:grid; gap:14px; margin-top:12px; }
+      @media (min-width:820px){ .vs-cols{ grid-template-columns:1fr 1fr; } }
+      .vs-card{ border:1px solid #22364e; border-radius:3px; padding:14px 16px 8px; background:rgba(1,10,19,.35); }
+      .vs-card h3{ font-family:var(--serif); font-size:15px; color:var(--gold-hi); margin:0 0 8px; }
+      .vs-card h4{ font-size:12px; letter-spacing:.14em; color:var(--gold); margin:12px 0 4px; }
+      .vs-card ul{ margin:0 0 8px; padding-left:1.15em; }
+      .vs-card li{ font-size:13.5px; margin-bottom:6px; line-height:1.7; }
+      .vs-note{ font-size:12px; color:var(--muted); }
     </style>
   </head>
   <body>
@@ -365,7 +379,7 @@
     <section class="versus" aria-label="対面チェック">
       <div class="versus-box">
         <h2>対面チェック</h2>
-        <p class="sub">自分と相手を選ぶと、このサイトの相性データで有利・不利を確認できます。</p>
+        <p class="sub">自分と相手を選ぶと、きついレーンかどうか・立ち回り・買うべきアイテムの候補を確認できます。</p>
         <div class="versus-row">
           <select id="vs-me" aria-label="自分のチャンピオン"></select>
           <span class="vs-mark">VS</span>
@@ -4353,6 +4367,56 @@
       vsFoe.innerHTML = optionsHtml;
       if (sorted.length > 0 && !vsMe.value) vsMe.value = String(sorted[0].id);
       if (sorted.length > 1) { vsFoe.selectedIndex = 1; if (!vsFoe.value || vsFoe.value === vsMe.value) vsFoe.value = String(sorted[1].id); }
+      /* 相手の特性（ダメージタイプ・回復・CC等）による一般的な対策表示用 */
+      var AP_CHAMPS = {ahri:1,akali:1,alistar:1,amumu:1,anivia:1,annie:1,aurelionsol:1,aurora:1,azir:1,bard:1,brand:1,cassiopeia:1,chogath:1,diana:1,ekko:1,elise:1,evelynn:1,fiddlesticks:1,fizz:1,galio:1,gragas:1,gwen:1,heimerdinger:1,hwei:1,ivern:1,janna:1,karma:1,karthus:1,kassadin:1,kennen:1,leblanc:1,lillia:1,lissandra:1,locke:1,lulu:1,lux:1,malzahar:1,maokai:1,mel:1,milio:1,mordekaiser:1,morgana:1,nami:1,nautilus:1,neeko:1,nidalee:1,nunuwillump:1,orianna:1,rakan:1,rammus:1,rell:1,renataglasc:1,rumble:1,ryze:1,sejuani:1,seraphine:1,singed:1,sona:1,soraka:1,swain:1,sylas:1,syndra:1,taliyah:1,taric:1,teemo:1,thresh:1,twistedfate:1,veigar:1,velkoz:1,vex:1,viktor:1,vladimir:1,xerath:1,yuumi:1,zac:1,ziggs:1,zilean:1,zoe:1,zyra:1};
+      var HYBRID_CHAMPS = {corki:1,drmundo:1,ezreal:1,jax:1,kaisa:1,katarina:1,kayle:1,kogmaw:1,malphite:1,shaco:1,shen:1,shyvana:1,smolder:1,tahmkench:1,udyr:1,varus:1,volibear:1,warwick:1};
+      var HEAL_CHAMPS = {aatrox:1,akali:1,alistar:1,belveth:1,briar:1,darius:1,drmundo:1,fiora:1,gwen:1,illaoi:1,irelia:1,kayn:1,leesin:1,masteryi:1,milio:1,nami:1,nasus:1,olaf:1,renekton:1,senna:1,sona:1,soraka:1,swain:1,sylas:1,taric:1,trundle:1,viego:1,vladimir:1,volibear:1,warwick:1,yuumi:1,zaahen:1};
+      var CC_CHAMPS = {alistar:1,amumu:1,anivia:1,annie:1,ashe:1,azir:1,bard:1,blitzcrank:1,braum:1,camille:1,cassiopeia:1,chogath:1,diana:1,elise:1,fiddlesticks:1,galio:1,gnar:1,gragas:1,hecarim:1,irelia:1,ivern:1,janna:1,jarvaniv:1,karma:1,leona:1,lillia:1,lissandra:1,lulu:1,lux:1,malphite:1,malzahar:1,maokai:1,morgana:1,nami:1,nautilus:1,neeko:1,nunuwillump:1,orianna:1,ornn:1,pantheon:1,poppy:1,pyke:1,rakan:1,rammus:1,rell:1,renataglasc:1,renekton:1,riven:1,sejuani:1,seraphine:1,sett:1,shen:1,sion:1,skarner:1,sona:1,soraka:1,swain:1,syndra:1,tahmkench:1,taliyah:1,taric:1,thresh:1,tristana:1,twistedfate:1,udyr:1,urgot:1,varus:1,veigar:1,velkoz:1,vex:1,vi:1,viktor:1,volibear:1,warwick:1,wukong:1,xerath:1,xinzhao:1,yasuo:1,yone:1,yorick:1,zac:1,ziggs:1,zilean:1,zoe:1,zyra:1};
+      function foeTraits(foe) {
+        var k = slugOf(foe.en);
+        return {
+          dmg: AP_CHAMPS[k] ? "ap" : (HYBRID_CHAMPS[k] ? "hybrid" : "ad"),
+          heal: !!HEAL_CHAMPS[k],
+          cc: !!CC_CHAMPS[k],
+          aa: foe.tags.indexOf("マークスマン") !== -1 || ["yasuo","yone","tryndamere","masteryi","belveth","kindred","jax","irelia"].indexOf(k) !== -1,
+          burst: foe.tags.indexOf("アサシン") !== -1,
+          tank: foe.tags.indexOf("タンク") !== -1
+        };
+      }
+      function genericPlay(me, foe, tr) {
+        var lane = [], mid = [];
+        if (tr.burst) lane.push("相手は瞬間火力が高いタイプです（一般論）。体力が半分を切ったら無理にレーンに残らず、リコールかタワー下でCSを取る判断を優先しましょう。");
+        if (tr.cc) lane.push("相手のCCを食らうと一気に不利になります（一般論）。CCスキルのクールダウン中だけ前に出て、ある間はミニオンの後ろや射程外を意識しましょう。");
+        if (tr.heal) lane.push("相手は回復持ちです（一般論）。削り切れない長いトレードは避け、回復阻害のアイテムや味方のガンクと合わせて一気に倒す形を作りましょう。");
+        if (tr.tank) lane.push("相手は硬いタイプです（一般論）。序盤に無理に倒そうとせず、CSと経験値を落とさないことを優先し、割合ダメージや貫通系のアイテムを検討しましょう。");
+        if (tr.aa) lane.push("相手は通常攻撃主体です（一般論）。射程差で一方的に殴られない位置取りをし、茂みやミニオンで視界・射線を切りながらCSを取りましょう。");
+        if (!lane.length) lane.push("極端な相性差はない想定です（一般論）。相手の主力スキルのクールダウン中にトレードし、ミニオンの数で負けているときは戦わないのが基本です。");
+        lane.push("ワードを置いて相手ジャングラーの位置を把握し、押し込んだら無理にタワー下まで追わないようにしましょう。");
+        mid.push("レーンで差がつかなかったら、集団戦やオブジェクト戦で役割を果たすことを優先しましょう（一般論）。");
+        return { lane: lane, mid: mid };
+      }
+      function itemAdvice(me, foe, tr) {
+        var items = [];
+        var meMage = me.tags.indexOf("メイジ") !== -1;
+        if (tr.dmg === "ap") {
+          items.push("魔法防御を積みましょう。候補：マーキュリー ブーツ、スペクター カウル系（スピリット ビサージュ等）、ヌルマジック マント系。");
+          if (meMage) items.push("メイジならバンシー ヴェールも候補です。相手の重要スキルを1回無効化できます。");
+          else items.push("攻撃寄りに行くならヘクスドリンカー系（マルモティウスの胃袋）も候補です。");
+        } else if (tr.dmg === "hybrid") {
+          items.push("物理・魔法の両方が来る相手です。体力と両防御をバランスよく積み、靴は相手のCCや通常攻撃の比重で選びましょう。");
+        } else {
+          items.push("物理防御を積みましょう。候補：プレート スチールキャップ、クロース アーマー系（ソーンメイル／フローズン ハート／ランデュイン オーメン等）。");
+          if (meMage) items.push("メイジならシーカー アームガード系（ゾーニャの砂時計）が候補です。");
+        }
+        if (tr.aa) items.push("通常攻撃主体の相手には、プレート スチールキャップやランデュイン オーメンのような通常攻撃対策が効きます。");
+        if (tr.heal) items.push("相手は回復持ちなので、回復阻害を早めに用意しましょう。候補：エクスキューショナー コーリング系（モータル リマインダー等）、モレロノミコン、ソーンメイル系。");
+        if (tr.cc) items.push("CCが強い相手には、マーキュリー ブーツの行動妨害耐性や、クイックシルバー サッシュ系（マーキュリアル シミター等）の解除手段が候補です。");
+        if (tr.burst) items.push("瞬間火力が高い相手には、体力を盛るアイテムや、ゾーニャの砂時計／ガーディアン エンジェルのような一回耐える手段も検討しましょう。");
+        return items;
+      }
+      function listHtml(arr) {
+        return "<ul>" + arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+      }
       function renderVersus() {
         var me = byId[Number(vsMe.value)], foe = byId[Number(vsFoe.value)];
         if (!me || !foe) { vsResult.textContent = ""; return; }
@@ -4361,13 +4425,44 @@
         var strong = me.strong.filter(function (w) { return w.id === foe.id; })[0];
         var foeWeak = foe.weak.filter(function (w) { return w.id === me.id; })[0];
         var foeStrong = foe.strong.filter(function (w) { return w.id === me.id; })[0];
-        var msg;
-        if (weak) msg = "<b>" + esc(foe.name) + "</b>は" + esc(me.name) + "の苦手な相手です。" + esc(weak.why);
-        else if (strong) msg = "<b>" + esc(me.name) + "</b>は" + esc(foe.name) + "に有利な相手です。" + esc(strong.why);
-        else if (foeWeak) msg = "<b>" + esc(me.name) + "</b>は" + esc(foe.name) + "の苦手な相手として挙がっています。" + esc(foeWeak.why);
-        else if (foeStrong) msg = "<b>" + esc(foe.name) + "</b>は" + esc(me.name) + "に有利な相手として挙がっています。" + esc(foeStrong.why);
-        else msg = "この組み合わせは相性リストに載っていません。極端な有利・不利はない想定です。各チャンピオンの立ち回り解説もあわせてご覧ください。";
-        vsResult.innerHTML = msg + '<br><a href="assets/champion/' + slugOf(me.en) + '.html">' + esc(me.name) + 'の解説</a> ／ <a href="assets/champion/' + slugOf(foe.en) + '.html">' + esc(foe.name) + "の解説</a>";
+        var tr = foeTraits(foe);
+        var verdict, cls, why, play, playNote;
+        if (weak) {
+          verdict = weak.lv === "hard" ? "かなりきつい" : "きつい寄り";
+          cls = weak.lv === "hard" ? "hard" : "mid";
+          why = foe.name + "は" + me.name + "の苦手な相手です。" + weak.why;
+          play = me.weakPlay; playNote = me.weakPlay.who;
+        } else if (strong) {
+          verdict = "有利"; cls = "good";
+          why = me.name + "は" + foe.name + "に有利な相手です。" + strong.why;
+          play = me.strongPlay; playNote = me.strongPlay.who;
+        } else if (foeWeak) {
+          verdict = "有利"; cls = "good";
+          why = me.name + "は" + foe.name + "の苦手な相手として挙がっています。" + foeWeak.why;
+          play = me.strongPlay; playNote = me.strongPlay.who;
+        } else if (foeStrong) {
+          verdict = foeStrong.lv === "hard" ? "かなりきつい" : "きつい寄り";
+          cls = foeStrong.lv === "hard" ? "hard" : "mid";
+          why = foe.name + "は" + me.name + "に有利な相手として挙がっています。" + foeStrong.why;
+          play = me.weakPlay; playNote = me.weakPlay.who;
+        } else {
+          verdict = "五分（相性リスト外）"; cls = "even";
+          why = "この組み合わせは相性リストに載っていません。極端な有利・不利はない想定です。以下は相手の特性からの一般的な対策です。";
+          play = genericPlay(me, foe, tr); playNote = "一般的な立ち回り（この組み合わせ専用の解説ではありません）";
+        }
+        var dmgLabel = tr.dmg === "ap" ? "魔法ダメージ中心" : (tr.dmg === "hybrid" ? "物理・魔法の両方" : "物理ダメージ中心");
+        vsResult.innerHTML =
+          '<div class="vs-verdict"><span class="vs-badge ' + cls + '">' + esc(verdict) + "</span><span>" +
+          esc(me.name) + " vs " + esc(foe.name) + "（相手は" + dmgLabel + (tr.heal ? "・回復持ち" : "") + (tr.cc ? "・CCあり" : "") + "）</span></div>" +
+          "<p>" + esc(why) + "</p>" +
+          '<div class="vs-cols">' +
+            '<div class="vs-card"><h3>立ち回り</h3><p class="vs-note">' + esc(playNote) + "</p>" +
+              "<h4>レーン戦</h4>" + listHtml(play.lane) +
+              "<h4>中盤以降</h4>" + listHtml(play.mid) + "</div>" +
+            '<div class="vs-card"><h3>買うべきアイテム候補</h3>' + listHtml(itemAdvice(me, foe, tr)) +
+              '<p class="vs-note">自分のビルドや試合展開で優先度は変わります。相手のダメージタイプに合わせた防御を早めに1つ入れるのが目安です。</p></div>' +
+          "</div>" +
+          '<p><a href="assets/champion/' + slugOf(me.en) + '.html">' + esc(me.name) + 'の解説</a> ／ <a href="assets/champion/' + slugOf(foe.en) + '.html">' + esc(foe.name) + "の解説</a></p>";
       }
       vsMe.addEventListener("change", renderVersus);
       vsFoe.addEventListener("change", renderVersus);
