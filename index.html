@@ -393,6 +393,16 @@
       .vs-key-skill-label{ color:#ffb4a3; font-size:13px; font-weight:700; letter-spacing:.14em; line-height:1.5; }
       .vs-key-skill-text{ color:var(--gold-hi); font-size:19px; font-weight:700; line-height:1.65; overflow-wrap:anywhere; }
       @media (max-width:560px){ .vs-key-skill{ padding:14px; } .vs-key-skill-text{ font-size:18px; } }
+      .vs-spike-foe{ color:#ffb4a3; }
+      .vs-spike-me{ color:#a9ecdf; }
+      .patch-history{ max-width:1080px; margin:26px auto 0; padding:0 20px; }
+      .patch-history-box{ border:1px solid #263b52; border-top:2px solid var(--gold-dim); background:var(--panel); padding:18px; border-radius:3px; }
+      .patch-history h2{ font-family:var(--serif); font-size:18px; color:var(--gold-hi); margin:0 0 4px; letter-spacing:.05em; }
+      .patch-history .sub{ color:var(--muted); font-size:13px; margin:0 0 12px; }
+      .patch-entry{ border-top:1px solid var(--line); padding:12px 0 4px; }
+      .patch-entry h3{ font-size:15px; color:var(--gold); margin:0 0 6px; }
+      .patch-entry ul{ margin:0 0 8px; padding-left:1.15em; }
+      .patch-entry li{ font-size:13.5px; margin-bottom:5px; line-height:1.7; }
     </style>
   </head>
   <body>
@@ -478,6 +488,34 @@
       <h3>サポート</h3>
       <p><a href="assets/champion/blitzcrank.html">ブリッツクランクのカウンター</a><span class="sep">・</span><a href="assets/champion/leona.html">レオナのカウンター</a><span class="sep">・</span><a href="assets/champion/thresh.html">スレッシュのカウンター</a><span class="sep">・</span><a href="assets/champion/lux.html">ラックスのカウンター</a><span class="sep">・</span><a href="assets/champion/lulu.html">ルルのカウンター</a><span class="sep">・</span><a href="assets/champion/nami.html">ナミのカウンター</a><span class="sep">・</span><a href="assets/champion/morgana.html">モルガナのカウンター</a><span class="sep">・</span><a href="assets/champion/nautilus.html">ノーチラスのカウンター</a><span class="sep">・</span><a href="assets/champion/pyke.html">パイクのカウンター</a><span class="sep">・</span><a href="assets/champion/karma.html">カルマのカウンター</a><span class="sep">・</span><a href="assets/champion/poppy.html">ポッピーのカウンター</a><span class="sep">・</span><a href="assets/champion/heimerdinger.html">ハイマーディンガーのカウンター</a><span class="sep">・</span><a href="assets/champion/annie.html">アニーのカウンター</a><span class="sep">・</span><a href="assets/champion/galio.html">ガリオのカウンター</a><span class="sep">・</span><a href="assets/champion/xerath.html">ゼラスのカウンター</a><span class="sep">・</span><a href="assets/champion/velkoz.html">ヴェル＝コズのカウンター</a><span class="sep">・</span><a href="assets/champion/mel.html">メルのカウンター</a><span class="sep">・</span><a href="assets/champion/hwei.html">フェイのカウンター</a><span class="sep">・</span><a href="assets/champion/swain.html">スウェインのカウンター</a><span class="sep">・</span><a href="assets/champion/neeko.html">ニーコのカウンター</a><span class="sep">・</span><a href="assets/champion/fiddlesticks.html">フィドルスティックスのカウンター</a><span class="sep">・</span><a href="assets/champion/shaco.html">シャコのカウンター</a><span class="sep">・</span><a href="assets/champion/pantheon.html">パンテオンのカウンター</a><span class="sep">・</span><a href="assets/champion/ivern.html">アイバーンのカウンター</a><span class="sep">・</span><a href="assets/champion/maokai.html">マオカイのカウンター</a><span class="sep">・</span><a href="assets/champion/senna.html">セナのカウンター</a><span class="sep">・</span><a href="assets/champion/alistar.html">アリスターのカウンター</a><span class="sep">・</span><a href="assets/champion/soraka.html">ソラカのカウンター</a><span class="sep">・</span><a href="assets/champion/zilean.html">ジリアンのカウンター</a><span class="sep">・</span><a href="assets/champion/sona.html">ソナのカウンター</a><span class="sep">・</span><a href="assets/champion/janna.html">ジャンナのカウンター</a><span class="sep">・</span><a href="assets/champion/taric.html">タリックのカウンター</a><span class="sep">・</span><a href="assets/champion/brand.html">ブランドのカウンター</a><span class="sep">・</span><a href="assets/champion/zyra.html">ザイラのカウンター</a><span class="sep">・</span><a href="assets/champion/seraphine.html">セラフィーンのカウンター</a><span class="sep">・</span><a href="assets/champion/braum.html">ブラウムのカウンター</a><span class="sep">・</span><a href="assets/champion/tahmkench.html">タム・ケンチのカウンター</a><span class="sep">・</span><a href="assets/champion/yuumi.html">ユーミのカウンター</a><span class="sep">・</span><a href="assets/champion/rakan.html">ラカンのカウンター</a><span class="sep">・</span><a href="assets/champion/rell.html">レルのカウンター</a><span class="sep">・</span><a href="assets/champion/renataglasc.html">レナータ・グラスクのカウンター</a><span class="sep">・</span><a href="assets/champion/milio.html">ミリオのカウンター</a><span class="sep">・</span><a href="assets/champion/bard.html">バードのカウンター</a><span class="sep">・</span><a href="assets/champion/shen.html">シェンのカウンター</a></p>
     </nav>
+
+    <section class="patch-history" id="patch-history" aria-label="パッチごとの更新履歴">
+      <div class="patch-history-box">
+        <h2>パッチごとの更新履歴</h2>
+        <p class="sub">対面チェックの特性・コアアイテム・ルーン／スペル推奨などが、どのパッチを基準にしているかの記録です。</p>
+        <div class="patch-entry">
+          <h3>パッチ26.24（2026年12月9日配信予定）</h3>
+          <ul>
+            <li>まだ反映前です。公式パッチノートを確認したうえで、特性分類・コアアイテム・推奨内容を見直す予定です。</li>
+            <li>プレビュー段階の変更や数値は、確定情報として掲載していません。</li>
+          </ul>
+        </div>
+        <div class="patch-entry">
+          <h3>パッチ26.23（現在の基準）</h3>
+          <ul>
+            <li>2026年12月8日：対面チェックに、ルーン・サモナースペルの推奨、序盤の買い物（スタートアイテム）、相手のパワースパイク時期の表示を追加しました。</li>
+            <li>同日：特性推定（射程・ポーク・エンゲージ・スケーリング等）、対面関係なしのコアアイテム、注意すべきキースキルの表示を追加しました。</li>
+            <li>アイテム名・ルーン名・スペル名は、このパッチで存在するものだけを使っています。勝率などの数値は掲載していません。</li>
+          </ul>
+        </div>
+        <div class="patch-entry">
+          <h3>それ以前</h3>
+          <ul>
+            <li>チャンピオン別の相性リスト（苦手な相手・有利な相手）と、弱い側／強い側の立ち回り解説を掲載しています。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <footer>
       <p class="fen">FOR THE WIN</p>
@@ -4303,7 +4341,7 @@
       /* ================= 表示ロジック ================= */
       var byId = {};
       CHAMPS.forEach(function (c) { byId[c.id] = c; });
-      var state = { role: "all", q: "", favOnly: false, tab: "list" };
+      var state = { role: "all", q: "", favOnly: false, tab: "list", vsMeSlug: "", vsFoeSlug: "" };
 
       var gridEl = document.getElementById("grid");
       var emptyEl = document.getElementById("empty");
@@ -4325,7 +4363,11 @@
         if (state.q) p.set("q", state.q);
         if (state.role !== "all") p.set("role", state.role);
         if (state.favOnly) p.set("fav", "1");
-        if (state.tab === "versus") p.set("tab", "versus");
+        if (state.tab === "versus") {
+          p.set("tab", "versus");
+          if (typeof vsMe !== "undefined" && vsMe && byId[Number(vsMe.value)]) p.set("me", slugOf(byId[Number(vsMe.value)].en));
+          if (typeof vsFoe !== "undefined" && vsFoe && byId[Number(vsFoe.value)]) p.set("foe", slugOf(byId[Number(vsFoe.value)].en));
+        }
         var qs = p.toString();
         history.replaceState(null, "", qs ? "?" + qs : location.pathname);
       }
@@ -4336,6 +4378,8 @@
         if (["top","jg","mid","adc","sup"].indexOf(role) !== -1) state.role = role;
         if (p.get("fav") === "1") state.favOnly = true;
         if (p.get("tab") === "versus") state.tab = "versus";
+        if (p.get("me")) state.vsMeSlug = p.get("me");
+        if (p.get("foe")) state.vsFoeSlug = p.get("foe");
       }
       function renderRecent() {
         var box = document.getElementById("recent");
@@ -4733,6 +4777,135 @@
         if (tr.burst) items.push("瞬間火力が高い相手には、体力を盛るアイテムや、ゾーニャの砂時計／ガーディアン エンジェルのような一回耐える手段も検討しましょう。");
         return items;
       }
+
+      /* ===== ルーン・スペル／スタートアイテム／パワースパイク =====
+         パッチ26.23で存在する名称のみ使用。特性とロールからの一般的な推奨で、
+         勝率などの数値は使わない。 */
+      function versusRole(me) {
+        if (typeof vsLane !== "undefined" && ["top","jg","mid","adc","sup"].indexOf(vsLane) !== -1) return vsLane;
+        return me.roles[0] || "mid";
+      }
+      function runeSpellAdvice(me, foe, tr) {
+        var mk = slugOf(me.en), fk = slugOf(foe.en), role = versusRole(me);
+        var mt = foeTraits(me);
+        var key = null, tree = null, keyWhy = "";
+        var KEY_EXCEPT = {
+          katarina:["征服者","栄華"], akali:["征服者","栄華"], sylas:["征服者","栄華"], diana:["征服者","栄華"],
+          yasuo:["リーサルテンポ","栄華"], yone:["リーサルテンポ","栄華"], tryndamere:["リーサルテンポ","栄華"],
+          masteryi:["リーサルテンポ","栄華"], belveth:["リーサルテンポ","栄華"], irelia:["リーサルテンポ","栄華"],
+          jax:["リーサルテンポ","栄華"], lucian:["プレスアタック","栄華"], vayne:["プレスアタック","栄華"],
+          kalista:["ヘイルブレード","覇道"], senna:["フリートフットワーク","栄華"], jhin:["フリートフットワーク","栄華"],
+          caitlyn:["フリートフットワーク","栄華"], nasus:["フリートフットワーク","栄華"],
+          gangplank:["魂の収穫","覇道"], karthus:["魂の収穫","覇道"], veigar:["魂の収穫","覇道"],
+          cassiopeia:["征服者","栄華"], ryze:["征服者","栄華"], azir:["リーサルテンポ","栄華"],
+          kayle:["リーサルテンポ","栄華"], kogmaw:["リーサルテンポ","栄華"], aphelios:["リーサルテンポ","栄華"],
+          samira:["征服者","栄華"], nilah:["征服者","栄華"], xayah:["リーサルテンポ","栄華"],
+          lulu:["エアリー召喚","魔導"], janna:["エアリー召喚","魔導"], nami:["エアリー召喚","魔導"],
+          soraka:["エアリー召喚","魔導"], sona:["エアリー召喚","魔導"], milio:["エアリー召喚","魔導"],
+          yuumi:["エアリー召喚","魔導"], karma:["エアリー召喚","魔導"], seraphine:["エアリー召喚","魔導"],
+          ivern:["エアリー召喚","魔導"], zilean:["エアリー召喚","魔導"], renataglasc:["エアリー召喚","魔導"],
+          bard:["ガーディアン","不滅"], taric:["ガーディアン","不滅"], braum:["ガーディアン","不滅"],
+          thresh:["アフターショック","不滅"], rakan:["ガーディアン","不滅"]
+        };
+        if (KEY_EXCEPT[mk]) { key = KEY_EXCEPT[mk][0]; tree = KEY_EXCEPT[mk][1]; keyWhy = me.name+"の戦い方に合った定番の選択です。"; }
+        else if (role === "sup" && SHIELD_CHAMPS[mk] && !mt.tank) { key = "エアリー召喚"; tree = "魔導"; keyWhy = "味方へのシールド・回復と、序盤のハラスを両立できます。"; }
+        else if (mt.tank && ENGAGE_CHAMPS[mk]) { key = "アフターショック"; tree = "不滅"; keyWhy = "自分から仕掛けた直後の耐久を底上げできます。"; }
+        else if (mt.tank) { key = "不死者の握撃"; tree = "不滅"; keyWhy = "短い通常攻撃の交換で回復と体力の伸びを得られます。"; }
+        else if (me.tags.indexOf("アサシン") !== -1) { key = "電撃"; tree = "覇道"; keyWhy = "短いコンボの瞬間火力を伸ばすのが仕事に合います。"; }
+        else if (me.tags.indexOf("マークスマン") !== -1) {
+          if (POKE_CHAMPS[fk]) { key = "フリートフットワーク"; tree = "栄華"; keyWhy = foe.name+"のポークを受ける対面では、回復と移動速度でレーンを耐える価値が上がります。"; }
+          else { key = "リーサルテンポ"; tree = "栄華"; keyWhy = "殴り続けるほど攻撃速度が伸び、通常攻撃主体の戦い方に合います。"; }
+        }
+        else if (POKE_CHAMPS[mk] || me.tags.indexOf("メイジ") !== -1) { key = "秘儀の彗星"; tree = "魔導"; keyWhy = "スキルを当てるたびに追加ダメージが見込め、ポークやレーンの削り合いに合います。"; }
+        else if (me.tags.indexOf("ファイター") !== -1) { key = "征服者"; tree = "栄華"; keyWhy = "長引く殴り合いでスタックが溜まり、火力と回復の両方が伸びます。"; }
+        else { key = "征服者"; tree = "栄華"; keyWhy = "継続戦闘で伸びる汎用的な選択です。"; }
+        var sub;
+        if (tree !== "不滅" && POKE_CHAMPS[fk]) sub = "サブは不滅（息継ぎ＋超成長）が候補です。"+foe.name+"のポークで削られる分を、回復と体力の伸びで受け止めます。";
+        else if (tree !== "不滅" && (tr.burst || ENGAGE_CHAMPS[fk])) sub = "サブは不滅（骨の鎧＋超成長）が候補です。"+foe.name+"の仕掛けの初動を軽くし、一気に落とされる危険を下げます。";
+        else if (tree !== "魔導" && mt.dmg === "ap") sub = "サブは魔導（マナフローバンド＋至高）が候補です。マナとクールダウン短縮で、スキル回転の土台を作ります。";
+        else if (tree !== "栄華") sub = "サブは栄華（凱旋＋レジェンド：迅速）が候補です。キル関与時の回復と攻撃速度で、集団戦の継戦力を上げます。";
+        else sub = "サブは不滅（息継ぎ＋超成長）が候補です。レーンの削り合いを耐え、体力を伸ばします。";
+        var spells;
+        if (mk === "yuumi") spells = "サモナースペルはイグナイト＋エグゾーストが基本です（味方に付着する特性上、フラッシュは通常持ちません）。相手の瞬間火力が強い場合はエグゾーストを温存しましょう。";
+        else if (role === "jg") spells = "サモナースペルはスマイト＋フラッシュが基本です。"+(mk === "hecarim" ? "ヘカリムはゴーストも候補になります。" : mk === "shaco" ? "シャコはイグナイトで序盤のキル圧を上げる選択もあります。" : "フラッシュはガンクの仕掛けにも逃げにも使えます。");
+        else if (role === "sup") {
+          if (tr.burst || ENGAGE_CHAMPS[fk]) spells = "サモナースペルはフラッシュ＋エグゾーストが候補です。この相手には、仕掛けられた瞬間に火力を落として味方を守る価値が高いです。";
+          else spells = "サモナースペルはフラッシュ＋イグナイトが候補です。序盤のキル圧と、相手の回復を抑える効果が活きます。";
+        }
+        else if (role === "adc") {
+          if (["blitzcrank","thresh","leona","nautilus","morgana","ashe","varus","lissandra","malzahar"].indexOf(fk) !== -1) spells = "サモナースペルはフラッシュ＋クレンズが候補です。この相手の拘束を食らうと一気に落とされるため、解除手段の価値が高いです（味方の守りが厚ければヒールでも可）。";
+          else if (tr.burst) spells = "サモナースペルはフラッシュ＋バリアが候補です。この相手の瞬間火力を一回受け止める手段になります（通常はヒールが基本です）。";
+          else spells = "サモナースペルはフラッシュ＋ヒールが基本です。味方と合わせた回復と移動速度で、序盤の交換に強くなります。";
+        }
+        else if (role === "top") {
+          if (["singed","nasus","tryndamere","olaf","darius","garen"].indexOf(mk) !== -1) spells = "サモナースペルはフラッシュ＋ゴースト、またはテレポートが候補です。追いかけ続ける／逃げ続ける戦い方にゴーストが噛み合います。";
+          else if (tr.heal) spells = "サモナースペルはフラッシュ＋テレポートが基本で、イグナイトも候補です。この相手は回復持ちなので、イグナイトの回復阻害とキル圧が活きます。";
+          else spells = "サモナースペルはフラッシュ＋テレポートが基本です。レーン復帰と、終盤のサイドレーン運用の両方に使えます。";
+        }
+        else {
+          if (["malzahar","lissandra","veigar","twistedfate","annie"].indexOf(fk) !== -1) spells = "サモナースペルはフラッシュ＋クレンズが候補です。この相手の確定に近い拘束を解除できる価値が高いです（ローム重視ならテレポート）。";
+          else if (tr.burst && mt.dmg === "ap") spells = "サモナースペルはフラッシュ＋バリアが候補です。この相手の瞬間火力を一回耐える手段になります（キル圧を取るならイグナイト、ロームならテレポート）。";
+          else if (me.tags.indexOf("アサシン") !== -1 || EARLY_CHAMPS[mk]) spells = "サモナースペルはフラッシュ＋イグナイトが候補です。序盤のキル圧でレーンの主導権を取りにいく形です（ローム重視ならテレポート）。";
+          else spells = "サモナースペルはフラッシュ＋テレポートが基本です。レーン復帰とロームの両方に使えます。";
+        }
+        return [
+          "キーストーンは「"+key+"」（"+tree+"）が候補です。"+keyWhy,
+          sub,
+          spells
+        ];
+      }
+      function startItemAdvice(me, foe, tr) {
+        var mk = slugOf(me.en), role = versusRole(me), mt = foeTraits(me);
+        var main, why;
+        if (role === "jg") {
+          if (mt.tank) { main = "モスストンパーの幼体＋体力ポーション"; why = "シールド寄りのペットで、序盤の周回の被ダメージを抑えます。"; }
+          else if (ENGAGE_CHAMPS[mk] || MOBILE_CHAMPS[mk]) { main = "ガストウォーカーの幼体＋体力ポーション"; why = "移動速度寄りのペットで、ガンクとマップ移動の回転を上げます。"; }
+          else { main = "スコーチクロウの幼体＋体力ポーション"; why = "モンスターへの追加ダメージで周回と序盤の戦闘を伸ばす基本の選択です。"; }
+        }
+        else if (role === "sup") { main = "ワールドアトラス＋体力ポーション"; why = "サポートの収入源になるため、ほぼ固定のスタートです。"; }
+        else if (["ryze","kassadin","anivia","cassiopeia"].indexOf(mk) !== -1) { main = "女神の涙＋体力ポーション（またはドラン リング＋体力ポーション）"; why = "マナを積むほど伸びるタイプなので、早めに涙を溜め始める価値があります。レーンがきつい場合はドラン リングで耐久を優先しましょう。"; }
+        else if (["akali","katarina","sylas","ekko"].indexOf(mk) !== -1 && !POKE_CHAMPS[slugOf(foe.en)]) { main = "ダークシール＋詰め替えポーション（またはドラン リング＋体力ポーション）"; why = "キルで伸びるタイプなので、勝てる対面ではダークシールの伸びが活きます。不安ならドラン リングが安定します。"; }
+        else if (POKE_CHAMPS[slugOf(foe.en)] && role !== "adc") { main = "ドラン シールド＋体力ポーション"; why = foe.name+"のポークを受ける対面では、体力と回復でレーンに残り続けることが最優先です。"; }
+        else if (role === "adc") {
+          if (POKE_CHAMPS[slugOf(foe.en)]) { main = "ドラン ブレード＋体力ポーション（きつければドラン シールド）"; why = "通常はドラン ブレードで交換に強く出ますが、ポークで一方的に削られる場合はシールドで耐える判断も有効です。安全に育てるだけならカルも候補です。"; }
+          else { main = "ドラン ブレード＋体力ポーション"; why = "通常攻撃の交換とラストヒットを安定させる基本のスタートです。安全に育てるだけの対面ではカルも候補です。"; }
+        }
+        else if (mt.dmg === "ap" && me.tags.indexOf("タンク") === -1) { main = "ドラン リング＋体力ポーション"; why = "魔力とマナ回復で、スキルの回転とレーンの主導権を支えます。"; }
+        else if (me.tags.indexOf("アサシン") !== -1) { main = "ロングソード＋詰め替えポーション（またはドラン ブレード＋体力ポーション）"; why = "攻撃力を先に積んで序盤のキル圧を上げる形です。交換が長引く対面ではドラン ブレードが安定します。"; }
+        else if (mt.tank) { main = "ドラン シールド＋体力ポーション"; why = "硬いタイプはレーンに残り続けて経験値を落とさないことが仕事なので、回復寄りのスタートが合います。"; }
+        else { main = "ドラン ブレード＋体力ポーション"; why = "通常攻撃の交換と回復で、序盤の殴り合いに強く出られます。"; }
+        var recall = "初回帰還では、コア素材（"+coreItems(me)[0]+"の素材）を優先しつつ、";
+        if (tr.dmg === "ap") recall += "相手の魔法ダメージ対策にヌルマジック マント系の素材やブーツを混ぜると安定します。";
+        else if (tr.dmg === "hybrid") recall += "体力素材やブーツで両方のダメージに備えると安定します。";
+        else recall += "相手の物理ダメージ対策にクロース アーマー系の素材やブーツを混ぜると安定します。";
+        return ["スタートは「"+main+"」が候補です。"+why, recall];
+      }
+      function powerSpikeList(c) {
+        var k = slugOf(c.en), out = [];
+        var SPECIAL = {
+          kayle:"レベル11で遠距離化、レベル16でさらに伸びる", kassadin:"レベル16のウルト連打",
+          nasus:"Qのスタックが溜まるほど伸びる", veigar:"スキルで溜めた魔力が伸びるほど強い",
+          smolder:"スタックが溜まったQ", senna:"魂のスタックによる射程と火力",
+          aurelionsol:"星屑のスタック", belveth:"真ダメージとリセットが回り始める中盤以降",
+          kindred:"刻印のスタック", chogath:"ウルトで体力が伸びるほど硬い",
+          sion:"体力が伸びるほど硬い", drmundo:"体力と回復が伸びるほど止まらない",
+          ornn:"アイテム強化が進む終盤", gangplank:"樽とクリティカルが揃う中盤以降"
+        };
+        if (EARLY_CHAMPS[k]) out.push("序盤（レベル2〜3のスキルが揃った直後）");
+        if (["jayce","nidalee","elise","karma","udyr"].indexOf(k) === -1) out.push("レベル6（ウルト取得直後）");
+        else out.push("レベル6前後（ウルト型ではないため、スキルのランクが上がる節目）");
+        if (SPECIAL[k]) out.push(SPECIAL[k]);
+        out.push("1コア完成（"+coreItems(c)[0]+"）");
+        out.push("2コア完成（"+coreItems(c)[1]+"）");
+        if (LATE_CHAMPS[k]) out.push("終盤（アイテムが揃うほど伸びるスケーリング型）");
+        return out;
+      }
+      function powerSpikeAdvice(me, foe) {
+        return [
+          "相手（"+foe.name+"）の山場：" + powerSpikeList(foe).join(" → ") + "。この直後は無理なトレードを避け、相手の完成タイミングを味方に共有しましょう。",
+          "自分（"+me.name+"）の山場：" + powerSpikeList(me).join(" → ") + "。自分の山場ではラインを押し、オブジェクトやロームで差を広げる判断を優先しましょう。"
+        ];
+      }
       function listHtml(arr) {
         return "<ul>" + arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
       }
@@ -4789,6 +4962,12 @@
             '<div class="vs-card"><h3>買うべきアイテム候補</h3>' + listHtml(itemAdvice(me, foe, tr)) +
               '<p class="vs-note">自分のビルドや試合展開で優先度は変わります。相手のダメージタイプに合わせた防御を早めに1つ入れるのが目安です。</p></div>' +
           "</div>" +
+          '<div class="vs-cols">' +
+            '<div class="vs-card"><h3>ルーン・サモナースペルの推奨</h3>' + listHtml(runeSpellAdvice(me, foe, tr)) +
+              '<p class="vs-note">特性とロールからの一般的な推奨です。味方構成や自分の得意な型に合わせて調整してください。</p></div>' +
+            '<div class="vs-card"><h3>序盤の買い物（スタートアイテム）</h3>' + listHtml(startItemAdvice(me, foe, tr)) + "</div>" +
+          "</div>" +
+          '<div class="vs-cols"><div class="vs-card"><h3>パワースパイク時期</h3>' + listHtml(powerSpikeAdvice(me, foe)) + "</div></div>" +
           '<p><a href="assets/champion/' + slugOf(me.en) + '.html">' + esc(me.name) + 'の解説</a> ／ <a href="assets/champion/' + slugOf(foe.en) + '.html">' + esc(foe.name) + "の解説</a></p>";
       }
       /* 対面チェックのキャラ選択（レーン絞り込み＋名前検索＋アイコングリッド） */
@@ -4843,15 +5022,15 @@
           if (!b) return;
           var sel = side === "me" ? vsMe : vsFoe;
           sel.value = b.getAttribute("data-vs-id");
-          renderVsPickers(); renderVersus();
+          renderVsPickers(); renderVersus(); syncUrl();
         });
       });
       document.getElementById("vs-swap").addEventListener("click", function () {
         var tmp = vsMe.value; vsMe.value = vsFoe.value; vsFoe.value = tmp;
-        renderVsPickers(); renderVersus();
+        renderVsPickers(); renderVersus(); syncUrl();
       });
-      vsMe.addEventListener("change", function () { renderVsPickers(); renderVersus(); });
-      vsFoe.addEventListener("change", function () { renderVsPickers(); renderVersus(); });
+      vsMe.addEventListener("change", function () { renderVsPickers(); renderVersus(); syncUrl(); });
+      vsFoe.addEventListener("change", function () { renderVsPickers(); renderVersus(); syncUrl(); });
       renderVsLanes();
       renderVsPickers();
 
@@ -4861,6 +5040,7 @@
       var listPanelEl = document.getElementById("list-panel");
       var versusPanelEl = document.getElementById("versus-panel");
       var champIndexEl = document.getElementById("champ-index");
+      var patchHistoryEl = document.getElementById("patch-history");
       function setView(view, updateUrl) {
         state.tab = view === "versus" ? "versus" : "list";
         var isVersus = state.tab === "versus";
@@ -4869,6 +5049,7 @@
         listPanelEl.hidden = isVersus;
         versusPanelEl.hidden = !isVersus;
         champIndexEl.hidden = isVersus;
+        if (patchHistoryEl) patchHistoryEl.hidden = isVersus;
         if (isVersus) {
           document.getElementById("recent").hidden = true;
           renderVsPickers();
@@ -4901,6 +5082,21 @@
       });
 
       restoreUrl();
+      (function applyVsUrlParams() {
+        function findBySlug(slug) {
+          if (!slug) return null;
+          for (var i = 0; i < CHAMPS.length; i++) if (slugOf(CHAMPS[i].en) === slug) return CHAMPS[i];
+          return null;
+        }
+        var m = findBySlug(state.vsMeSlug), f = findBySlug(state.vsFoeSlug);
+        if (m) vsMe.value = String(m.id);
+        if (f) vsFoe.value = String(f.id);
+        if ((m || f) && vsMe.value === vsFoe.value) {
+          var other = sorted.filter(function (c) { return String(c.id) !== vsMe.value; })[0];
+          if (other) vsFoe.value = String(other.id);
+        }
+        if (m || f) renderVsPickers();
+      })();
       renderRoles();
       renderFavFilter();
       renderGrid();
