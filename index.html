@@ -4441,8 +4441,229 @@
       /* 相手の特性（ダメージタイプ・回復・CC等）による一般的な対策表示用 */
       var AP_CHAMPS = {ahri:1,akali:1,alistar:1,amumu:1,anivia:1,annie:1,aurelionsol:1,aurora:1,azir:1,bard:1,brand:1,cassiopeia:1,chogath:1,diana:1,ekko:1,elise:1,evelynn:1,fiddlesticks:1,fizz:1,galio:1,gragas:1,gwen:1,heimerdinger:1,hwei:1,ivern:1,janna:1,karma:1,karthus:1,kassadin:1,kennen:1,leblanc:1,lillia:1,lissandra:1,locke:1,lulu:1,lux:1,malzahar:1,maokai:1,mel:1,milio:1,mordekaiser:1,morgana:1,nami:1,nautilus:1,neeko:1,nidalee:1,nunuwillump:1,orianna:1,rakan:1,rammus:1,rell:1,renataglasc:1,rumble:1,ryze:1,sejuani:1,seraphine:1,singed:1,sona:1,soraka:1,swain:1,sylas:1,syndra:1,taliyah:1,taric:1,teemo:1,thresh:1,twistedfate:1,veigar:1,velkoz:1,vex:1,viktor:1,vladimir:1,xerath:1,yuumi:1,zac:1,ziggs:1,zilean:1,zoe:1,zyra:1};
       var HYBRID_CHAMPS = {corki:1,drmundo:1,ezreal:1,jax:1,kaisa:1,katarina:1,kayle:1,kogmaw:1,malphite:1,shaco:1,shen:1,shyvana:1,smolder:1,tahmkench:1,udyr:1,varus:1,volibear:1,warwick:1};
-      var HEAL_CHAMPS = {aatrox:1,akali:1,alistar:1,belveth:1,briar:1,darius:1,drmundo:1,fiora:1,gwen:1,illaoi:1,irelia:1,kayn:1,leesin:1,masteryi:1,milio:1,nami:1,nasus:1,olaf:1,renekton:1,senna:1,sona:1,soraka:1,swain:1,sylas:1,taric:1,trundle:1,viego:1,vladimir:1,volibear:1,warwick:1,yuumi:1,zaahen:1};
+      var HEAL_CHAMPS = {garen:1,aatrox:1,akali:1,alistar:1,belveth:1,briar:1,darius:1,drmundo:1,fiora:1,gwen:1,illaoi:1,irelia:1,kayn:1,leesin:1,masteryi:1,milio:1,nami:1,nasus:1,olaf:1,renekton:1,senna:1,sona:1,soraka:1,swain:1,sylas:1,taric:1,trundle:1,viego:1,vladimir:1,volibear:1,warwick:1,yuumi:1,zaahen:1};
       var CC_CHAMPS = {alistar:1,amumu:1,anivia:1,annie:1,ashe:1,azir:1,bard:1,blitzcrank:1,braum:1,camille:1,cassiopeia:1,chogath:1,diana:1,elise:1,fiddlesticks:1,galio:1,gnar:1,gragas:1,hecarim:1,irelia:1,ivern:1,janna:1,jarvaniv:1,karma:1,leona:1,lillia:1,lissandra:1,lulu:1,lux:1,malphite:1,malzahar:1,maokai:1,morgana:1,nami:1,nautilus:1,neeko:1,nunuwillump:1,orianna:1,ornn:1,pantheon:1,poppy:1,pyke:1,rakan:1,rammus:1,rell:1,renataglasc:1,renekton:1,riven:1,sejuani:1,seraphine:1,sett:1,shen:1,sion:1,skarner:1,sona:1,soraka:1,swain:1,syndra:1,tahmkench:1,taliyah:1,taric:1,thresh:1,tristana:1,twistedfate:1,udyr:1,urgot:1,varus:1,veigar:1,velkoz:1,vex:1,vi:1,viktor:1,volibear:1,warwick:1,wukong:1,xerath:1,xinzhao:1,yasuo:1,yone:1,yorick:1,zac:1,ziggs:1,zilean:1,zoe:1,zyra:1};
+
+      /* ===== 特性データ（相性リスト外の推定・立ち回り生成用） =====
+         パッチ26.23時点の一般的なチャンピオン特性を基にした分類。
+         勝率などの数値は使わず、射程・ポーク・エンゲージ・スケーリング等の
+         質的な特性だけで「やや有利／ややきつい」を推定する。 */
+      function slugSet(str){ var o={}; str.split(" ").forEach(function(k){ if(k) o[k]=1; }); return o; }
+      /* 遠距離（通常攻撃が遠距離、または遠距離スキル主体） */
+      var RANGED_CHAMPS = slugSet("teemo vayne quinn jayce kennen heimerdinger azir viktor orianna syndra ahri lux xerath ziggs velkoz zoe vex mel hwei taliyah lissandra malzahar anivia aurelion sol neeko cassiopeia ryze annie veigar leblanc twistedfate caitlyn jinx jhin ashe ezreal kaisa lucian missfortune draven sivir tristana twitch corki kogmaw varus xayah aphelios kalista samira zeri senna smolder yunara akshan graves kindred nidalee karma lulu nami morgana soraka zilean sona janna brand zyra seraphine yuumi milio bard ivern karthus gnar gangplank rumble vladimir aurora swain fiddlesticks elise shaco renataglasc");
+      /* 射程外から削るポーク型 */
+      var POKE_CHAMPS = slugSet("teemo jayce kennen heimerdinger azir viktor orianna syndra lux xerath ziggs velkoz zoe mel hwei taliyah cassiopeia veigar caitlyn jhin ashe ezreal varus corki kogmaw karma morgana brand zyra seraphine nidalee karthus gangplank rumble aurora gnar quinn akshan smolder");
+      /* 自分から仕掛けて捕まえるエンゲージ型 */
+      var ENGAGE_CHAMPS = slugSet("malphite amumu sejuani leona nautilus blitzcrank thresh rell rakan alistar galio jarvaniv hecarim zac maokai skarner vi wukong pantheon xinzhao nocturne diana lissandra neeko annie kennen rumble gnar sion ornn ksante poppy shen sett camille irelia riven yasuo yone akali talon zed katarina fizz ekko leblanc qiyana naafiri locke pyke briar viego reksai warwick volibear udyr olaf trundle darius renekton aatrox mordekaiser ambessa zaahen");
+      /* 機動力が高く捕まえにくい */
+      var MOBILE_CHAMPS = slugSet("camille fiora riven irelia yasuo yone akali zed leblanc katarina fizz ekko ahri talon qiyana naafiri locke kassadin aurora leesin khazix evelynn kayn graves nidalee elise shaco rengar kindred belveth viego briar ezreal lucian tristana kaisa zeri vayne samira xayah kalista akshan quinn jayce gnar kennen teemo lillia hecarim udyr volibear warwick ambessa zaahen gwen aurora sylas diana vex zoe");
+      /* 序盤（レベル1〜6）に強い */
+      var EARLY_CHAMPS = slugSet("darius garen renekton pantheon olaf leesin xinzhao jarvaniv elise nidalee graves rengar khazix talon zed leblanc syndra lucian draven caitlyn ashe kalista tristana samira blitzcrank leona nautilus pyke karma brand zyra renataglasc teemo quinn jayce kennen rumble heimerdinger gnar kled sett volibear warwick trundle poppy shen ksante ambessa akshan tristana");
+      /* 終盤・アイテム完成後に伸びるスケーリング型 */
+      var LATE_CHAMPS = slugSet("kayle nasus veigar kassadin aurelionsol aphelios jinx kogmaw vayne twitch zeri smolder yunara kaisa xayah senna azir viktor orianna cassiopeia ryze vladimir karthus masteryi belveth kindred fiora camille jax irelia yasuo yone gwen aurora sylas diana gangplank ornn sion chogath drmundo tahmkench yuumi sona seraphine zilean lulu janna milio");
+      /* 真ダメージ・割合ダメージでタンクを溶かせる */
+      var ANTITANK_CHAMPS = slugSet("vayne fiora camille gwen belveth masteryi kogmaw kaisa varus brand zyra lillia karthus cassiopeia azir viktor malzahar swain rumble heimerdinger teemo nasus darius garen sett ksante ambessa zaahen aatrox mordekaiser illaoi urgot trundle volibear warwick udyr shyvana diana sylas kassadin veigar aurelionsol");
+      /* シールド・回復で味方や自分を守れる */
+      var SHIELD_CHAMPS = slugSet("lulu janna karma morgana lux orianna seraphine sona soraka nami milio yuumi ivern zilean taric braum rakan renataglasc bard senna galio shen malphite ornn sion nautilus leona thresh blitzcrank alistar rell maokai ksante poppy tahmkench");
+      /* 注意すべき代表スキル（一般に知られたキースキルのみ） */
+      var KEY_SKILL = {
+        darius:"引き寄せ（E）と出血5スタック後のウルト", garen:"Qのサイレンス", renekton:"怒りを溜めた状態のWスタン",
+        camille:"Eの壁蹴りとウルトの隔離", fiora:"Wの受け流し", jax:"Eのカウンターストライク",
+        teemo:"Qの目潰しとキノコ", sett:"Wの真ダメージとウルトの投げ", mordekaiser:"ウルトの死の領域",
+        aatrox:"Qの3段目とウルト中の回復", yasuo:"風の壁と竜巻", zed:"影との入れ替えとウルトの刻印",
+        ahri:"Eのチャーム", syndra:"Eのスタンとウルトのバースト", veigar:"Eのケージとウルトの処刑",
+        leblanc:"Wの往復とEの鎖", katarina:"短剣を拾う瞬間の瞬間移動とウルト",
+        leesin:"Qの命中とウルトの蹴り", masteryi:"Qの対象指定不可とウルト中の追撃",
+        khazix:"孤立した状態でのQ", caitlyn:"罠とヘッドショット", jinx:"ロケットの射程とリセット",
+        vayne:"Eの壁ドンと銀の弩箭", jhin:"4発目とWの拘束", blitzcrank:"Qの引き寄せ",
+        leona:"EとQのCC連鎖", thresh:"Qのフックとランタン", riven:"Q3段目のノックアップとウルト",
+        irelia:"Eのスタンとパッシブが溜まった状態", malphite:"ウルトの突進", nasus:"Qのスタックと枯渇",
+        ornn:"ウルトの山羊と脆弱", kayle:"レベル11以降の遠距離化とウルトの無敵",
+        gangplank:"樽の連鎖爆発", illaoi:"Eで魂を抜かれた状態とウルト", orianna:"ボールの位置とウルト",
+        fizz:"Eの対象指定不可とウルトのサメ", talon:"壁越えからの奇襲", twistedfate:"ゴールドカードとウルトの転移",
+        lux:"Qの拘束とウルト", sylas:"盗まれたウルトとEの突進", yone:"Eの霊体とウルト",
+        azir:"兵士の射程とウルトの壁", viktor:"EのレーザーとWの重力場", graves:"至近距離の散弾",
+        vi:"ウルトの確定CC", sejuani:"ウルトの凍結", amumu:"Qとウルトの拘束",
+        evelynn:"姿を消した状態からのチャーム", kayn:"壁抜けからの奇襲", ashe:"ウルトの矢",
+        ezreal:"EのブリンクとQのポーク", kaisa:"孤立した状態のQとウルトの突進",
+        lucian:"パッシブの二連射とウルト", missfortune:"Qの跳弾とウルトの弾幕",
+        draven:"斧を拾う位置と序盤の火力", lulu:"変身（ポリモーフ）とウルト",
+        nami:"Qの泡とウルトの波", morgana:"Qの拘束とEの魔法シールド",
+        nautilus:"Qの引き寄せとウルトの追尾CC", pyke:"Qの引き寄せとウルトの処刑",
+        karma:"強化Qのポークとシールド", urgot:"Eの投げとウルトの処刑", olaf:"ウルト中のCC無効",
+        sion:"Qの溜めとウルトの突進", singed:"毒の跡とEの投げ", drmundo:"Qの包丁とウルトの回復",
+        trundle:"ウルトのステータス窃取", yorick:"霧の乙女と壁", gnar:"メガナー時のCC連鎖",
+        kled:"下馬状態からの再騎乗", ksante:"ウルト後の火力形態", volibear:"Qのスタンとウルトのタワー無効化",
+        poppy:"Wの突進妨害と壁ドン", quinn:"Qの視界妨害とローム速度", jayce:"砲形態のポークとハンマー形態の押し返し",
+        rumble:"過熱状態の火力とウルトの絨毯", kennen:"スタンのスタックとウルト", vladimir:"Wの対象指定不可と回復",
+        akali:"煙幕とウルトの突進", gwen:"Wの霧と真ダメージ", ambessa:"ダッシュ連鎖とウルトの拘束",
+        aurora:"ウルトの領域と機動力", heimerdinger:"砲台の設置場所", cassiopeia:"Wの移動妨害とウルトの石化",
+        ryze:"E→Wの拘束とウルトの転移", annie:"スタンが溜まった状態のウルト", galio:"Wの挑発とウルトの合流",
+        ekko:"Wのスタンとウルトの巻き戻し", diana:"Qの月光とウルトの引き寄せ", kassadin:"レベル16以降のウルト連打",
+        ziggs:"地雷とウルトの長射程", xerath:"Qの長射程ポークとEのスタン", velkoz:"パッシブの真ダメージ",
+        zoe:"Eの睡眠と強化Q", vex:"恐怖のパッシブとウルトのリセット", mel:"反射スキルとQのポーク",
+        hwei:"多彩なスキルの組み合わせ", taliyah:"Wの押し出しとEの地雷", lissandra:"Wとウルトの拘束連鎖",
+        malzahar:"ウルトの確定拘束と魔法シールド", swain:"Eの引き寄せとウルトの回復",
+        anivia:"壁とウルトの吹雪", aurelionsol:"星のブレスとウルトの落下", neeko:"分身とウルトの拘束",
+        fiddlesticks:"視界外からのウルト", xinzhao:"Eの突進とウルトの押し返し",
+        warwick:"血の匂いでの追跡とウルトの拘束", nunuwillump:"雪玉の突進とウルト",
+        shaco:"箱と分身", elise:"繭のスタンと蜘蛛形態のバースト", wukong:"分身とウルトの回転CC",
+        nocturne:"ウルトの視界遮断と恐怖", jarvaniv:"EQのノックアップとウルトの囲い",
+        skarner:"ウルトの引きずり", nidalee:"槍の命中と豹形態のバースト", udyr:"姿勢切り替えの持続戦闘",
+        gragas:"Eの体当たりとウルトの押し出し", pantheon:"Wのスタンとウルトの降下",
+        shyvana:"ドラゴン形態の範囲火力", hecarim:"ウルトの恐怖と速度依存の火力",
+        rengar:"茂みからの跳躍とウルトの奇襲", kindred:"ウルトの不死領域", belveth:"真ダメージとリセット",
+        briar:"狂乱状態の追撃とウルトの突進", viego:"憑依によるリセット", reksai:"地中からのノックアップ",
+        ivern:"デイジーと茂みの生成", lillia:"睡眠のウルトと移動速度", maokai:"苗木とウルトの根",
+        zac:"跳躍のエンゲージと分裂パッシブ", rammus:"挑発と回転の突進", sivir:"魔法シールドとウルトの加速",
+        tristana:"WのリセットとEの爆発", twitch:"透明化からの奇襲とウルトの貫通",
+        corki:"パッケージの突進とポーク", kogmaw:"Wの射程延長と割合ダメージ",
+        varus:"Qの長射程とウルトの拘束", xayah:"羽根の回収拘束とウルトの対象指定不可",
+        aphelios:"武器の組み合わせとウルト", kalista:"跳躍しながらの通常攻撃と槍の処刑",
+        samira:"ランクが上がった状態のウルト", zeri:"壁越えとウルトの加速", senna:"魂のスタックと長射程",
+        nilah:"Wの通常攻撃無効とウルトの引き寄せ", smolder:"スタックが溜まったQとウルト",
+        yunara:"ウルト中の強化", akshan:"透明化と蘇生パッシブ", alistar:"WQのコンボ",
+        soraka:"回復と沈黙の領域", zilean:"爆弾のスタンとウルトの蘇生", sona:"ウルトの拘束とオーラ",
+        janna:"竜巻とウルトの押し返し", taric:"スタンとウルトの無敵", brand:"パッシブの爆発とウルトの跳弾",
+        zyra:"植物とウルトのノックアップ", seraphine:"ウルトの魅了連鎖", braum:"パッシブのスタンと盾",
+        tahmkench:"飲み込みと分厚いシールド", yuumi:"味方への付着とウルトの拘束",
+        rakan:"Wのノックアップとウルトの魅了", rell:"落馬コンボのCC連鎖",
+        renataglasc:"ウルトの同士討ちと蘇生", milio:"シールドとウルトのCC解除",
+        bard:"壁抜けトンネルとウルトの静止", shen:"挑発とウルトの合流", tryndamere:"ウルトの不死と怒り",
+        chogath:"Qのノックアップとウルトの処刑", karthus:"死後の詠唱と全体ウルト",
+        qiyana:"壁際のウルト", naafiri:"群れの突進", locke:"機動力とバースト", zaahen:"蘇生パッシブと持続戦闘の回復"
+      };
+      /* コアアイテム（対面関係なしに積むべき土台）。個別指定がない場合は
+         アーキタイプから自動で決まる。アイテム名はパッチ26.23で存在するもののみ。 */
+      var CORE_ITEMS = {
+        darius:["トリニティ フォース","ステラックの篭手"], garen:["ストライドブレイカー","デス ダンス"],
+        renekton:["ブラック クリーバー","ステラックの篭手"], camille:["トリニティ フォース","ラヴァナス ハイドラ"],
+        fiora:["ラヴァナス ハイドラ","トリニティ フォース"], jax:["トリニティ フォース","ショウジンの矛"],
+        teemo:["ナッシャー トゥース","ライアンドリーの苦悶"], sett:["ストライドブレイカー","ステラックの篭手"],
+        mordekaiser:["リフトメーカー","ライライ クリスタル セプター"], aatrox:["プロフェイン ハイドラ","サンダード スカイ"],
+        yasuo:["ユン・タル ワイルドアロー","インフィニティ エッジ"], zed:["ボルテイク サイクロソード","セリルダの怨恨"],
+        ahri:["マリグナンス","リッチ ベイン"], syndra:["ルーデン コンパニオン","シャドウフレイム"],
+        veigar:["ルーデン コンパニオン","ラバドン デスキャップ"], leblanc:["ルーデン コンパニオン","シャドウフレイム"],
+        katarina:["ナッシャー トゥース","シャドウフレイム"], leesin:["サンダード スカイ","ブラック クリーバー"],
+        masteryi:["ルインドキング ブレード","グインソー レイジブレード"], khazix:["ボルテイク サイクロソード","セリルダの怨恨"],
+        caitlyn:["ユン・タル ワイルドアロー","インフィニティ エッジ"], jinx:["ユン・タル ワイルドアロー","インフィニティ エッジ"],
+        vayne:["ルインドキング ブレード","グインソー レイジブレード"], jhin:["コレクター","インフィニティ エッジ"],
+        riven:["プロフェイン ハイドラ","ブラック クリーバー"], irelia:["ルインドキング ブレード","トリニティ フォース"],
+        malphite:["サンファイア イージス","ソーンメイル"], nasus:["トリニティ フォース","ステラックの篭手"],
+        ornn:["サンファイア イージス","心の鋼"], kayle:["ナッシャー トゥース","グインソー レイジブレード"],
+        gangplank:["トリニティ フォース","コレクター"], illaoi:["ブラック クリーバー","ステラックの篭手"],
+        orianna:["ルーデン コンパニオン","ラバドン デスキャップ"], fizz:["ルーデン コンパニオン","リッチ ベイン"],
+        talon:["ボルテイク サイクロソード","セリルダの怨恨"], twistedfate:["ルーデン コンパニオン","リッチ ベイン"],
+        lux:["ルーデン コンパニオン","シャドウフレイム"], sylas:["プロトベルト","リフトメーカー"],
+        yone:["ユン・タル ワイルドアロー","インフィニティ エッジ"], azir:["ナッシャー トゥース","ラバドン デスキャップ"],
+        viktor:["ルーデン コンパニオン","ラバドン デスキャップ"], graves:["コレクター","インフィニティ エッジ"],
+        vi:["トリニティ フォース","サンダード スカイ"], sejuani:["サンファイア イージス","心の鋼"],
+        amumu:["サンファイア イージス","アビサル マスク"], evelynn:["ルーデン コンパニオン","リッチ ベイン"],
+        kayn:["プロフェイン ハイドラ","ブラック クリーバー"], ashe:["ユン・タル ワイルドアロー","インフィニティ エッジ"],
+        ezreal:["トリニティ フォース","マナムネ"], kaisa:["クラーケン スレイヤー","グインソー レイジブレード"],
+        lucian:["エッセンス リーバー","ナヴォリ フリッカーブレード"], missfortune:["コレクター","インフィニティ エッジ"],
+        draven:["コレクター","インフィニティ エッジ"], urgot:["ブラック クリーバー","ステラックの篭手"],
+        olaf:["ストライドブレイカー","ステラックの篭手"], sion:["心の鋼","タイタン ハイドラ"],
+        singed:["リフトメーカー","ライライ クリスタル セプター"], drmundo:["心の鋼","ワーモグ アーマー"],
+        trundle:["トリニティ フォース","ステラックの篭手"], yorick:["トリニティ フォース","ステラックの篭手"],
+        gnar:["トリニティ フォース","ブラック クリーバー"], kled:["プロフェイン ハイドラ","ブラック クリーバー"],
+        ksante:["心の鋼","アイスボーン ガントレット"], volibear:["スタティック シヴ","ジーク コンバージェンス"],
+        poppy:["サンファイア イージス","心の鋼"], quinn:["コレクター","インフィニティ エッジ"],
+        jayce:["エクリプス","マナムネ"], rumble:["ライアンドリーの苦悶","リフトメーカー"],
+        kennen:["プロトベルト","シャドウフレイム"], vladimir:["リフトメーカー","ラバドン デスキャップ"],
+        akali:["ストームサージ","リッチ ベイン"], gwen:["ナッシャー トゥース","リフトメーカー"],
+        ambessa:["プロフェイン ハイドラ","ブラック クリーバー"], zaahen:["サンダード スカイ","ステラックの篭手"],
+        aurora:["ルーデン コンパニオン","シャドウフレイム"], heimerdinger:["ライアンドリーの苦悶","ライライ クリスタル セプター"],
+        cassiopeia:["ロッド オブ エイジス","ライアンドリーの苦悶"], ryze:["ロッド オブ エイジス","アークエンジェル スタッフ"],
+        annie:["ルーデン コンパニオン","シャドウフレイム"], galio:["ホロウ レディアンス","アビサル マスク"],
+        ekko:["プロトベルト","リッチ ベイン"], diana:["ナッシャー トゥース","リフトメーカー"],
+        kassadin:["ロッド オブ エイジス","アークエンジェル スタッフ"], ziggs:["ルーデン コンパニオン","シャドウフレイム"],
+        xerath:["ルーデン コンパニオン","シャドウフレイム"], velkoz:["ライアンドリーの苦悶","シャドウフレイム"],
+        zoe:["ルーデン コンパニオン","シャドウフレイム"], vex:["ルーデン コンパニオン","シャドウフレイム"],
+        mel:["ルーデン コンパニオン","シャドウフレイム"], hwei:["ルーデン コンパニオン","シャドウフレイム"],
+        taliyah:["ルーデン コンパニオン","ライライ クリスタル セプター"], lissandra:["ルーデン コンパニオン","ゾーニャの砂時計"],
+        malzahar:["ライアンドリーの苦悶","ライライ クリスタル セプター"], swain:["ライアンドリーの苦悶","リフトメーカー"],
+        anivia:["ロッド オブ エイジス","ライアンドリーの苦悶"], aurelionsol:["ライアンドリーの苦悶","ライライ クリスタル セプター"],
+        neeko:["プロトベルト","シャドウフレイム"], fiddlesticks:["ライアンドリーの苦悶","ゾーニャの砂時計"],
+        xinzhao:["サンダード スカイ","ブラック クリーバー"], warwick:["ルインドキング ブレード","ステラックの篭手"],
+        nunuwillump:["サンファイア イージス","心の鋼"], shaco:["ボルテイク サイクロソード","セリルダの怨恨"],
+        elise:["ストームサージ","シャドウフレイム"], wukong:["トリニティ フォース","ブラック クリーバー"],
+        nocturne:["ストライドブレイカー","アクシオム アーク"], jarvaniv:["サンダード スカイ","ブラック クリーバー"],
+        skarner:["心の鋼","サンファイア イージス"], nidalee:["ルーデン コンパニオン","リッチ ベイン"],
+        udyr:["ライアンドリーの苦悶","サンダード スカイ"], gragas:["リフトメーカー","ゾーニャの砂時計"],
+        pantheon:["エクリプス","ブラック クリーバー"], shyvana:["スタティック シヴ","タイタン ハイドラ"],
+        hecarim:["ショウジンの矛","サンダード スカイ"], rengar:["ボルテイク サイクロソード","セリルダの怨恨"],
+        kindred:["クラーケン スレイヤー","トリニティ フォース"], belveth:["クラーケン スレイヤー","グインソー レイジブレード"],
+        briar:["サンダード スカイ","ブラック クリーバー"], viego:["クラーケン スレイヤー","トリニティ フォース"],
+        reksai:["プロフェイン ハイドラ","ブラック クリーバー"], ivern:["ムーンストーン リニューアー","リデンプション"],
+        lillia:["ライアンドリーの苦悶","リフトメーカー"], maokai:["サンファイア イージス","心の鋼"],
+        zac:["サンファイア イージス","心の鋼"], rammus:["ソーンメイル","サンファイア イージス"],
+        sivir:["ユン・タル ワイルドアロー","インフィニティ エッジ"], tristana:["ユン・タル ワイルドアロー","インフィニティ エッジ"],
+        twitch:["ユン・タル ワイルドアロー","インフィニティ エッジ"], corki:["トリニティ フォース","マナムネ"],
+        kogmaw:["クラーケン スレイヤー","グインソー レイジブレード"], varus:["ユン・タル ワイルドアロー","インフィニティ エッジ"],
+        xayah:["ユン・タル ワイルドアロー","ナヴォリ フリッカーブレード"], aphelios:["ユン・タル ワイルドアロー","インフィニティ エッジ"],
+        kalista:["ルインドキング ブレード","グインソー レイジブレード"], samira:["コレクター","インフィニティ エッジ"],
+        zeri:["ユン・タル ワイルドアロー","インフィニティ エッジ"], senna:["コレクター","インフィニティ エッジ"],
+        nilah:["コレクター","インフィニティ エッジ"], smolder:["エッセンス リーバー","ナヴォリ フリッカーブレード"],
+        yunara:["ユン・タル ワイルドアロー","インフィニティ エッジ"], akshan:["コレクター","インフィニティ エッジ"],
+        shen:["心の鋼","タイタン ハイドラ"], tryndamere:["ラヴァナス ハイドラ","ユン・タル ワイルドアロー"],
+        chogath:["心の鋼","ホロウ レディアンス"], karthus:["ライアンドリーの苦悶","ラバドン デスキャップ"],
+        qiyana:["ボルテイク サイクロソード","セリルダの怨恨"], naafiri:["ボルテイク サイクロソード","セリルダの怨恨"],
+        locke:["ルーデン コンパニオン","シャドウフレイム"]
+      };
+      function coreItems(c) {
+        var k = slugOf(c.en);
+        if (CORE_ITEMS[k]) return CORE_ITEMS[k];
+        var tr = foeTraits(c);
+        var sup = c.roles.indexOf("sup") !== -1;
+        if (sup && tr.tank) return ["ロケット オブ アイアン ソラリ","騎士の誓い"];
+        if (sup && SHIELD_CHAMPS[k]) return ["ムーンストーン リニューアー","アーデント センサー"];
+        if (sup) return ["インペリアル マンデート","シュレリアの戦歌"];
+        if (tr.tank) return ["サンファイア イージス","心の鋼"];
+        if (c.tags.indexOf("マークスマン") !== -1) return ["ユン・タル ワイルドアロー","インフィニティ エッジ"];
+        if (c.tags.indexOf("アサシン") !== -1 && tr.dmg === "ap") return ["ルーデン コンパニオン","シャドウフレイム"];
+        if (c.tags.indexOf("アサシン") !== -1) return ["ボルテイク サイクロソード","セリルダの怨恨"];
+        if (c.tags.indexOf("メイジ") !== -1) return ["ルーデン コンパニオン","ラバドン デスキャップ"];
+        if (tr.dmg === "ap") return ["リフトメーカー","ライライ クリスタル セプター"];
+        return ["トリニティ フォース","ステラックの篭手"];
+      }
+      function traitLabels(c) {
+        var k = slugOf(c.en), tr = foeTraits(c), out = [];
+        out.push(RANGED_CHAMPS[k] ? "遠距離" : "近接");
+        if (POKE_CHAMPS[k]) out.push("ポーク型");
+        if (ENGAGE_CHAMPS[k]) out.push("エンゲージ型");
+        if (MOBILE_CHAMPS[k]) out.push("機動力高");
+        if (EARLY_CHAMPS[k]) out.push("序盤型");
+        if (LATE_CHAMPS[k]) out.push("終盤スケーリング");
+        if (ANTITANK_CHAMPS[k]) out.push("タンク溶かし");
+        if (tr.heal) out.push("回復持ち");
+        if (tr.cc) out.push("CCあり");
+        if (tr.burst) out.push("瞬間火力");
+        if (tr.tank) out.push("硬い");
+        return out;
+      }
+      /* 相性リスト外の推定：特性の噛み合わせでスコア化し、理由を言語化する */
+      function estimateMatchup(me, foe) {
+        var mk = slugOf(me.en), fk = slugOf(foe.en);
+        var mt = foeTraits(me), ft = foeTraits(foe);
+        var score = 0, reasons = [];
+        if (RANGED_CHAMPS[mk] && !RANGED_CHAMPS[fk] && !ENGAGE_CHAMPS[fk]) { score += 2; reasons.push(me.name+"は遠距離から一方的に削れる射程差があります"); }
+        if (!RANGED_CHAMPS[mk] && RANGED_CHAMPS[fk] && !ENGAGE_CHAMPS[mk]) { score -= 2; reasons.push(foe.name+"の射程差で、近づく前に削られ続けます"); }
+        if (POKE_CHAMPS[fk] && !mt.heal && !SHIELD_CHAMPS[mk]) { score -= 1; reasons.push(foe.name+"のポークを受け止める回復・シールドが乏しいです"); }
+        if (POKE_CHAMPS[mk] && !ft.heal && !SHIELD_CHAMPS[fk]) { score += 1; reasons.push(me.name+"のポークが通りやすく、相手に回復手段が乏しいです"); }
+        if (ENGAGE_CHAMPS[fk] && !MOBILE_CHAMPS[mk]) { score -= 1; reasons.push(foe.name+"のエンゲージから逃げる機動力が乏しいです"); }
+        if (ENGAGE_CHAMPS[mk] && !MOBILE_CHAMPS[fk]) { score += 1; reasons.push(me.name+"のエンゲージを相手がかわしにくい組み合わせです"); }
+        if (ft.burst && !mt.tank) { score -= 1; reasons.push(foe.name+"の瞬間火力で一気に落とされる危険があります"); }
+        if (mt.burst && !ft.tank) { score += 1; reasons.push(me.name+"の瞬間火力が相手の柔らかさに刺さります"); }
+        if (ANTITANK_CHAMPS[fk] && mt.tank) { score -= 1; reasons.push(foe.name+"は真ダメージ・割合ダメージで硬さを無効化してきます"); }
+        if (ANTITANK_CHAMPS[mk] && ft.tank) { score += 1; reasons.push(me.name+"は相手の硬さを割合・真ダメージで貫けます"); }
+        if (EARLY_CHAMPS[fk] && LATE_CHAMPS[mk]) { score -= 1; reasons.push("序盤は"+foe.name+"が強く、"+me.name+"が伸びるのは中盤以降です"); }
+        if (EARLY_CHAMPS[mk] && LATE_CHAMPS[fk]) { score += 1; reasons.push("序盤の主導権は"+me.name+"側にあり、相手が伸びる前に差を付ける勝負です"); }
+        if (ft.heal && !mt.burst) { score -= 1; reasons.push(foe.name+"の回復で、削り合いの長期戦は不利になりやすいです"); }
+        if (mt.heal && POKE_CHAMPS[fk]) { score += 1; reasons.push(me.name+"の回復で相手のポークを受け流せます"); }
+        return { score: score, reasons: reasons };
+      }
+
       function foeTraits(foe) {
         var k = slugOf(foe.en);
         return {
@@ -4455,19 +4676,39 @@
         };
       }
       function genericPlay(me, foe, tr) {
+        var mk = slugOf(me.en), fk = slugOf(foe.en);
+        var mt = foeTraits(me);
         var lane = [], mid = [];
-        if (tr.burst) lane.push("相手は瞬間火力が高いタイプです（一般論）。体力が半分を切ったら無理にレーンに残らず、リコールかタワー下でCSを取る判断を優先しましょう。");
-        if (tr.cc) lane.push("相手のCCを食らうと一気に不利になります（一般論）。CCスキルのクールダウン中だけ前に出て、ある間はミニオンの後ろや射程外を意識しましょう。");
-        if (tr.heal) lane.push("相手は回復持ちです（一般論）。削り切れない長いトレードは避け、回復阻害のアイテムや味方のガンクと合わせて一気に倒す形を作りましょう。");
-        if (tr.tank) lane.push("相手は硬いタイプです（一般論）。序盤に無理に倒そうとせず、CSと経験値を落とさないことを優先し、割合ダメージや貫通系のアイテムを検討しましょう。");
-        if (tr.aa) lane.push("相手は通常攻撃主体です（一般論）。射程差で一方的に殴られない位置取りをし、茂みやミニオンで視界・射線を切りながらCSを取りましょう。");
-        if (!lane.length) lane.push("極端な相性差はない想定です（一般論）。相手の主力スキルのクールダウン中にトレードし、ミニオンの数で負けているときは戦わないのが基本です。");
+        /* 射程関係 */
+        if (RANGED_CHAMPS[mk] && !RANGED_CHAMPS[fk]) lane.push("射程差が武器です（特性推定）。"+foe.name+"がCSに来るたびに通常攻撃やスキルで触り、近づかれる前に体力差を作りましょう。相手のエンゲージ手段が落ちている間だけ前に出るのが安全です。");
+        else if (!RANGED_CHAMPS[mk] && RANGED_CHAMPS[fk]) lane.push("射程差で削られる側です（特性推定）。ラインを自軍側に引き、茂みやミニオンで射線を切りながらCSを取りましょう。相手の主力スキルが落ちた瞬間と、味方ジャングラーが寄った時だけ一気に詰めるのが勝ち筋です。");
+        if (POKE_CHAMPS[fk]) lane.push(foe.name+"はポーク型です（特性推定）。スキルを避ける横移動を意識し、体力が半分を切ったら無理に残らずリコールしましょう。"+(mt.heal ? "自分の回復で受け流せるので、焦らずCS差を最小限に保つのが得策です。" : "回復手段が乏しいので、ポーションや防御寄りの初期アイテムで耐える判断も有効です。"));
+        if (ENGAGE_CHAMPS[fk]) lane.push(foe.name+"は自分から仕掛けてくるタイプです（特性推定）。"+(KEY_SKILL[fk] ? "特に"+KEY_SKILL[fk]+"に注意し、" : "")+"その手段が使える間は距離を保ち、空振りさせた直後が反撃の好機です。");
+        if (tr.burst) lane.push("相手は瞬間火力が高いタイプです（特性推定）。体力が半分を切ったら無理にレーンに残らず、リコールかタワー下でCSを取る判断を優先しましょう。レベル6のウルト取得直後は特に危険です。");
+        if (tr.cc && !ENGAGE_CHAMPS[fk]) lane.push("相手のCCを食らうと一気に不利になります（特性推定）。CCスキルのクールダウン中だけ前に出て、ある間はミニオンの後ろや射程外を意識しましょう。");
+        if (tr.heal) lane.push("相手は回復持ちです（特性推定）。削り切れない長いトレードは避け、回復阻害のアイテムや味方のガンクと合わせて一気に倒す形を作りましょう。");
+        if (tr.tank) lane.push("相手は硬いタイプです（特性推定）。序盤に無理に倒そうとせず、CSと経験値を落とさないことを優先し、割合ダメージや貫通系のアイテムを検討しましょう。");
+        if (tr.aa && RANGED_CHAMPS[fk]) lane.push("相手は通常攻撃主体です（特性推定）。射程差で一方的に殴られない位置取りをし、茂みやミニオンで視界・射線を切りながらCSを取りましょう。");
+        /* 強さの時期 */
+        if (EARLY_CHAMPS[fk] && LATE_CHAMPS[mk]) lane.push("序盤は相手が強い時間帯です（特性推定）。レベル6と1コア完成までは死なないことを最優先にし、CSを捨ててでも体力を温存しましょう。時間が経つほどこちらが有利になります。");
+        else if (EARLY_CHAMPS[mk] && LATE_CHAMPS[fk]) lane.push("序盤が勝負です（特性推定）。相手が育つ前に体力差とCS差を付け、ラインを押し切ってオブジェクトやロームでチームに還元しましょう。何も起きないレーンは相手の勝ちです。");
+        else if (LATE_CHAMPS[mk]) lane.push(me.name+"はアイテムとレベルで伸びるタイプです（特性推定）。序盤の小さな不利は想定内として、経験値を落とさず1コア完成のパワースパイクを待ちましょう。");
+        if (!lane.length) lane.push("極端な相性差はない想定です（特性推定）。相手の主力スキルのクールダウン中にトレードし、ミニオンの数で負けているときは戦わないのが基本です。");
         lane.push("ワードを置いて相手ジャングラーの位置を把握し、押し込んだら無理にタワー下まで追わないようにしましょう。");
-        mid.push("レーンで差がつかなかったら、集団戦やオブジェクト戦で役割を果たすことを優先しましょう（一般論）。");
+        /* 中盤以降 */
+        if (LATE_CHAMPS[mk] && !LATE_CHAMPS[fk]) mid.push("中盤以降は"+me.name+"のスケーリングが活きます（特性推定）。サイドレーンや集団戦で育ちの差を押し付け、相手の強さのピークが過ぎるのを待ちましょう。");
+        else if (EARLY_CHAMPS[mk] && LATE_CHAMPS[fk]) mid.push("時間が経つほど相手が伸びます（特性推定）。序盤の有利をオブジェクトとタワーに換え、試合を長引かせない判断を優先しましょう。");
+        if (ENGAGE_CHAMPS[mk]) mid.push("集団戦では"+me.name+"のエンゲージが起点になります（特性推定）。味方が追える距離で仕掛け、単独で深追いしないようにしましょう。");
+        else if (POKE_CHAMPS[mk]) mid.push("集団戦の前にポークで相手の体力を削り、万全でない状態で戦わせるのが"+me.name+"の仕事です（特性推定）。");
+        else if (tr.burst || mt.burst) mid.push("集団戦は横や視界外から入り、相手の後衛を狙う二番手の動きが基本です（特性推定）。正面から入るとCCで止められます。");
+        if (KEY_SKILL[fk]) mid.push(foe.name+"の"+KEY_SKILL[fk]+"が集団戦の勝敗を分けるので、そのクールダウンと位置を常に意識しましょう（特性推定）。");
+        if (!mid.length) mid.push("レーンで差がつかなかったら、集団戦やオブジェクト戦で役割を果たすことを優先しましょう（特性推定）。");
         return { lane: lane, mid: mid };
       }
       function itemAdvice(me, foe, tr) {
         var items = [];
+        items.push("まず絶対に積むコア（対面関係なし）：" + coreItems(me).join(" → ") + "。この土台を崩さず、対面対策はその合間や3個目以降で調整しましょう。");
+        items.push("相手の"+foe.name+"も" + coreItems(foe).join(" → ") + "が土台です。その完成タイミング（1コア・2コア）が相手のパワースパイクなので、完成直後の無理なトレードは避けましょう。");
         var meMage = me.tags.indexOf("メイジ") !== -1;
         if (tr.dmg === "ap") {
           items.push("魔法防御を積みましょう。候補：マーキュリー ブーツ、スペクター カウル系（スピリット ビサージュ等）、ヌルマジック マント系。");
@@ -4517,14 +4758,22 @@
           why = foe.name + "は" + me.name + "に有利な相手として挙がっています。" + foeStrong.why;
           play = me.weakPlay; playNote = me.weakPlay.who;
         } else {
-          verdict = "五分（相性リスト外）"; cls = "even";
-          why = "この組み合わせは相性リストに載っていません。極端な有利・不利はない想定です。以下は相手の特性からの一般的な対策です。";
-          play = genericPlay(me, foe, tr); playNote = "一般的な立ち回り（この組み合わせ専用の解説ではありません）";
+          var est = estimateMatchup(me, foe);
+          if (est.score >= 3) { verdict = "有利寄り（特性推定）"; cls = "good"; }
+          else if (est.score >= 1) { verdict = "やや有利（特性推定）"; cls = "good"; }
+          else if (est.score <= -3) { verdict = "きつい寄り（特性推定）"; cls = "hard"; }
+          else if (est.score <= -1) { verdict = "ややきつい（特性推定）"; cls = "mid"; }
+          else { verdict = "五分寄り（特性推定）"; cls = "even"; }
+          why = "この組み合わせは相性リストに載っていないため、射程・ポーク・エンゲージ・スケーリング等の特性から推定しています。" +
+            (est.reasons.length ? "根拠：" + est.reasons.join("。") + "。" : "特性の噛み合わせに大きな差は見当たりません。");
+          play = genericPlay(me, foe, tr); playNote = "特性から推定した立ち回り（この組み合わせ専用の解説ではありません）";
         }
         var dmgLabel = tr.dmg === "ap" ? "魔法ダメージ中心" : (tr.dmg === "hybrid" ? "物理・魔法の両方" : "物理ダメージ中心");
         vsResult.innerHTML =
           '<div class="vs-verdict"><span class="vs-badge ' + cls + '">' + esc(verdict) + "</span><span>" +
           esc(me.name) + " vs " + esc(foe.name) + "（相手は" + dmgLabel + (tr.heal ? "・回復持ち" : "") + (tr.cc ? "・CCあり" : "") + "）</span></div>" +
+          '<p class="vs-note">' + esc(me.name) + "の特性：" + esc(traitLabels(me).join("・")) + " ／ " + esc(foe.name) + "の特性：" + esc(traitLabels(foe).join("・")) + "</p>" +
+          (KEY_SKILL[slugOf(foe.en)] ? '<p class="vs-note">注意すべき相手のキースキル：' + esc(KEY_SKILL[slugOf(foe.en)]) + "</p>" : "") +
           "<p>" + esc(why) + "</p>" +
           '<div class="vs-cols">' +
             '<div class="vs-card"><h3>立ち回り</h3><p class="vs-note">' + esc(playNote) + "</p>" +
