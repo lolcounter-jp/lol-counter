@@ -299,6 +299,30 @@
       .champ-index a{ color:var(--body); text-decoration:none; }
       .champ-index a:hover{ color:var(--gold-hi); text-decoration:underline; }
       .champ-index .sep{ color:var(--muted); margin:0 2px; }
+
+      /* ---------- 追加機能 ---------- */
+      .tools{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+      .tool-btn{ min-height:36px; padding:5px 16px; font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--body); background:transparent; border:1px solid #2b4a63; border-radius:2px; }
+      .tool-btn:hover{ color:var(--gold-hi); border-color:var(--gold); }
+      .tool-btn.active{ color:#0a1420; background:linear-gradient(180deg,#e8cf9a,var(--gold)); border-color:var(--gold-hi); }
+      .card-wrap{ position:relative; }
+      .fav-btn{ position:absolute; top:6px; right:6px; z-index:3; width:34px; height:34px; font-size:17px; line-height:1; color:#8b9bb4; background:rgba(1,10,19,.75); border:1px solid #33506e; border-radius:50%; }
+      .fav-btn.on{ color:#f0c75e; border-color:var(--gold); }
+      .recent{ max-width:1080px; margin:18px auto 0; padding:0 20px; }
+      .recent h2{ font-family:var(--serif); font-size:16px; color:var(--gold-hi); margin:0 0 8px; letter-spacing:.05em; }
+      .recent-list{ display:flex; flex-wrap:wrap; gap:8px; }
+      .recent-list a{ display:inline-flex; align-items:center; gap:7px; padding:4px 12px 4px 4px; color:var(--body); text-decoration:none; border:1px solid #263b52; border-radius:2px; background:var(--panel); font-size:13px; }
+      .recent-list a:hover{ border-color:var(--gold); color:var(--gold-hi); }
+      .recent-list img{ width:28px; height:28px; object-fit:cover; }
+      .versus{ max-width:1080px; margin:26px auto 0; padding:0 20px; }
+      .versus-box{ border:1px solid #263b52; border-top:2px solid var(--gold-dim); background:var(--panel); padding:18px; border-radius:3px; }
+      .versus h2{ font-family:var(--serif); font-size:18px; color:var(--gold-hi); margin:0 0 4px; letter-spacing:.05em; }
+      .versus .sub{ color:var(--muted); font-size:13px; margin:0 0 14px; }
+      .versus-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+      .versus select{ flex:1 1 200px; min-height:44px; padding:8px 10px; background:#0a1420; color:var(--gold-hi); border:1px solid var(--gold-dim); border-radius:2px; font-size:15px; font-family:var(--sans); }
+      .versus .vs-mark{ font-family:var(--disp); color:var(--gold); letter-spacing:.2em; }
+      .versus-result{ margin-top:14px; font-size:14px; line-height:1.8; }
+      .versus-result a{ color:var(--gold); }
     </style>
   </head>
   <body>
@@ -316,6 +340,10 @@
           <input id="search" type="search" placeholder="チャンピオン名で検索（例：ヤスオ、yasuo）" aria-label="チャンピオン名で検索" />
         </div>
         <div class="roles" id="roles" role="group" aria-label="ロールで絞り込み"></div>
+        <div class="tools">
+          <button type="button" class="tool-btn" id="fav-filter" aria-pressed="false">★ お気に入りのみ</button>
+          <button type="button" class="tool-btn" id="share-btn">この検索条件のURLをコピー</button>
+        </div>
         <p class="count-line" id="count-line"></p>
       </div>
     </header>
@@ -327,6 +355,25 @@
       </div>
 
     </main>
+
+
+    <section class="recent" id="recent" hidden>
+      <h2>最近見たチャンピオン</h2>
+      <div class="recent-list" id="recent-list"></div>
+    </section>
+
+    <section class="versus" aria-label="対面チェック">
+      <div class="versus-box">
+        <h2>対面チェック</h2>
+        <p class="sub">自分と相手を選ぶと、このサイトの相性データで有利・不利を確認できます。</p>
+        <div class="versus-row">
+          <select id="vs-me" aria-label="自分のチャンピオン"></select>
+          <span class="vs-mark">VS</span>
+          <select id="vs-foe" aria-label="相手のチャンピオン"></select>
+        </div>
+        <div class="versus-result" id="vs-result"></div>
+      </div>
+    </section>
 
     <nav class="champ-index" aria-label="チャンピオン別カウンター解説一覧">
       <h2>チャンピオン別カウンター解説（全173体）</h2>
@@ -4166,7 +4213,7 @@
       /* ================= 表示ロジック ================= */
       var byId = {};
       CHAMPS.forEach(function (c) { byId[c.id] = c; });
-      var state = { role: "all", q: "" };
+      var state = { role: "all", q: "", favOnly: false };
 
       var gridEl = document.getElementById("grid");
       var emptyEl = document.getElementById("empty");
@@ -4174,6 +4221,38 @@
       var searchEl = document.getElementById("search");
       var rolesEl = document.getElementById("roles");
 
+
+      function loadList(key) {
+        try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
+        catch (e) { return []; }
+      }
+      function saveList(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+      var favorites = loadList("lol-counter-favorites");
+      var recent = loadList("lol-counter-recent");
+      function isFav(id) { return favorites.indexOf(id) !== -1; }
+      function syncUrl() {
+        var p = new URLSearchParams();
+        if (state.q) p.set("q", state.q);
+        if (state.role !== "all") p.set("role", state.role);
+        if (state.favOnly) p.set("fav", "1");
+        var qs = p.toString();
+        history.replaceState(null, "", qs ? "?" + qs : location.pathname);
+      }
+      function restoreUrl() {
+        var p = new URLSearchParams(location.search);
+        var q = p.get("q"), role = p.get("role");
+        if (q) { state.q = q; searchEl.value = q; }
+        if (["top","jg","mid","adc","sup"].indexOf(role) !== -1) state.role = role;
+        if (p.get("fav") === "1") state.favOnly = true;
+      }
+      function renderRecent() {
+        var box = document.getElementById("recent");
+        var list = recent.map(function (id) { return byId[id]; }).filter(Boolean);
+        box.hidden = list.length === 0;
+        document.getElementById("recent-list").innerHTML = list.map(function (c) {
+          return '<a href="assets/champion/' + slugOf(c.en) + '.html"><img src="' + ICON + c.id + '.png" alt="" loading="lazy" onerror="this.remove()">' + esc(c.name) + "</a>";
+        }).join("");
+      }
       function esc(s) {
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
@@ -4196,6 +4275,7 @@
       }
 
       function matches(c) {
+        if (state.favOnly && !isFav(c.id)) return false;
         if (state.role !== "all" && c.roles.indexOf(state.role) === -1) return false;
         if (!state.q) return true;
         var q = state.q.toLowerCase();
@@ -4208,13 +4288,13 @@
         emptyEl.hidden = list.length !== 0;
         gridEl.innerHTML = list.map(function (c) {
           var weakNames = c.weak.map(function (w) { return byId[w.id] ? byId[w.id].name : ""; }).filter(Boolean).join("・");
-          return '<a class="card" href="assets/champion/' + slugOf(c.en) + '.html">' +
+          return '<div class="card-wrap"><button type="button" class="fav-btn' + (isFav(c.id) ? " on" : "") + '" data-fav="' + c.id + '" aria-label="' + esc(c.name) + 'をお気に入り' + (isFav(c.id) ? "から外す" : "に追加") + '" aria-pressed="' + isFav(c.id) + '">' + (isFav(c.id) ? "★" : "☆") + '</button><a class="card" data-champ="' + c.id + '" href="assets/champion/' + slugOf(c.en) + '.html">' +
             portrait(c, "portrait") +
             '<span class="meta">' +
               '<span class="name">' + esc(c.name) + '</span><span class="en">' + esc(c.en) + "</span>" +
               tagHtml(c) +
               '<span class="vs">苦手：<b>' + esc(weakNames) + "</b></span>" +
-            "</span></a>";
+            "</span></a></div>";
         }).join("");
       }
 
@@ -4222,14 +4302,82 @@
         var b = e.target.closest("[data-role]");
         if (!b) return;
         state.role = b.getAttribute("data-role");
-        renderRoles(); renderGrid();
+        renderRoles(); renderGrid(); syncUrl();
       });
       searchEl.addEventListener("input", function () {
         state.q = searchEl.value.trim();
-        renderGrid();
+        renderGrid(); syncUrl();
       });
+      var favFilterEl = document.getElementById("fav-filter");
+      function renderFavFilter() {
+        favFilterEl.classList.toggle("active", state.favOnly);
+        favFilterEl.setAttribute("aria-pressed", String(state.favOnly));
+      }
+      favFilterEl.addEventListener("click", function () {
+        state.favOnly = !state.favOnly;
+        renderFavFilter(); renderGrid(); syncUrl();
+      });
+      document.getElementById("share-btn").addEventListener("click", function () {
+        syncUrl();
+        var btn = this;
+        function done() { btn.textContent = "コピーしました"; setTimeout(function () { btn.textContent = "この検索条件のURLをコピー"; }, 1800); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(done, function () { window.prompt("URLをコピーしてください", location.href); });
+        } else { window.prompt("URLをコピーしてください", location.href); }
+      });
+      gridEl.addEventListener("click", function (e) {
+        var star = e.target.closest("[data-fav]");
+        if (star) {
+          var id = Number(star.getAttribute("data-fav"));
+          if (isFav(id)) favorites = favorites.filter(function (x) { return x !== id; });
+          else favorites.push(id);
+          saveList("lol-counter-favorites", favorites);
+          renderGrid();
+          return;
+        }
+        var card = e.target.closest("[data-champ]");
+        if (card) {
+          var cid = Number(card.getAttribute("data-champ"));
+          recent = [cid].concat(recent.filter(function (x) { return x !== cid; })).slice(0, 8);
+          saveList("lol-counter-recent", recent);
+        }
+      });
+
+      /* 対面チェック（既存の相性データのみ使用） */
+      var vsMe = document.getElementById("vs-me");
+      var vsFoe = document.getElementById("vs-foe");
+      var vsResult = document.getElementById("vs-result");
+      var sorted = CHAMPS.slice().sort(function (a, b) { return a.yomi.localeCompare(b.yomi, "ja"); });
+      var optionsHtml = sorted.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + "</option>"; }).join("");
+      vsMe.innerHTML = optionsHtml;
+      vsFoe.innerHTML = optionsHtml;
+      if (sorted.length > 0 && !vsMe.value) vsMe.value = String(sorted[0].id);
+      if (sorted.length > 1) { vsFoe.selectedIndex = 1; if (!vsFoe.value || vsFoe.value === vsMe.value) vsFoe.value = String(sorted[1].id); }
+      function renderVersus() {
+        var me = byId[Number(vsMe.value)], foe = byId[Number(vsFoe.value)];
+        if (!me || !foe) { vsResult.textContent = ""; return; }
+        if (me.id === foe.id) { vsResult.textContent = "同じチャンピオン同士です。別の相手を選んでください。"; return; }
+        var weak = me.weak.filter(function (w) { return w.id === foe.id; })[0];
+        var strong = me.strong.filter(function (w) { return w.id === foe.id; })[0];
+        var foeWeak = foe.weak.filter(function (w) { return w.id === me.id; })[0];
+        var foeStrong = foe.strong.filter(function (w) { return w.id === me.id; })[0];
+        var msg;
+        if (weak) msg = "<b>" + esc(foe.name) + "</b>は" + esc(me.name) + "の苦手な相手です。" + esc(weak.why);
+        else if (strong) msg = "<b>" + esc(me.name) + "</b>は" + esc(foe.name) + "に有利な相手です。" + esc(strong.why);
+        else if (foeWeak) msg = "<b>" + esc(me.name) + "</b>は" + esc(foe.name) + "の苦手な相手として挙がっています。" + esc(foeWeak.why);
+        else if (foeStrong) msg = "<b>" + esc(foe.name) + "</b>は" + esc(me.name) + "に有利な相手として挙がっています。" + esc(foeStrong.why);
+        else msg = "この組み合わせは相性リストに載っていません。極端な有利・不利はない想定です。各チャンピオンの立ち回り解説もあわせてご覧ください。";
+        vsResult.innerHTML = msg + '<br><a href="assets/champion/' + slugOf(me.en) + '.html">' + esc(me.name) + 'の解説</a> ／ <a href="assets/champion/' + slugOf(foe.en) + '.html">' + esc(foe.name) + "の解説</a>";
+      }
+      vsMe.addEventListener("change", renderVersus);
+      vsFoe.addEventListener("change", renderVersus);
+
+      restoreUrl();
       renderRoles();
+      renderFavFilter();
       renderGrid();
+      renderRecent();
+      renderVersus();
     </script>
   <script data-goatcounter="https://totoworks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
