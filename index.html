@@ -386,6 +386,13 @@
       .vs-card ul{ margin:0 0 8px; padding-left:1.15em; }
       .vs-card li{ font-size:13.5px; margin-bottom:6px; line-height:1.7; }
       .vs-note{ font-size:12px; color:var(--muted); }
+      .vs-key-skill{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin:14px 0; padding:16px 18px; border:1px solid var(--red-dim); border-left:5px solid var(--red); border-radius:3px; background:linear-gradient(90deg, rgba(224,82,61,.20), rgba(224,82,61,.07) 55%, rgba(1,10,19,.35)); box-shadow:0 0 0 1px rgba(224,82,61,.12), 0 6px 18px rgba(0,0,0,.35); }
+      .vs-key-skill-badge{ flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border:1px solid var(--red); border-radius:999px; background:rgba(224,82,61,.22); color:#ffd2c7; font-size:13px; font-weight:700; letter-spacing:.12em; line-height:1.4; white-space:nowrap; }
+      .vs-key-skill-badge::before{ content:"!"; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; background:var(--red); color:#fff; font-size:13px; font-weight:900; letter-spacing:0; }
+      .vs-key-skill-body{ flex:1 1 260px; min-width:0; }
+      .vs-key-skill-label{ color:#ffb4a3; font-size:13px; font-weight:700; letter-spacing:.14em; line-height:1.5; }
+      .vs-key-skill-text{ color:var(--gold-hi); font-size:19px; font-weight:700; line-height:1.65; overflow-wrap:anywhere; }
+      @media (max-width:560px){ .vs-key-skill{ padding:14px; } .vs-key-skill-text{ font-size:18px; } }
     </style>
   </head>
   <body>
@@ -4773,7 +4780,7 @@
           '<div class="vs-verdict"><span class="vs-badge ' + cls + '">' + esc(verdict) + "</span><span>" +
           esc(me.name) + " vs " + esc(foe.name) + "（相手は" + dmgLabel + (tr.heal ? "・回復持ち" : "") + (tr.cc ? "・CCあり" : "") + "）</span></div>" +
           '<p class="vs-note">' + esc(me.name) + "の特性：" + esc(traitLabels(me).join("・")) + " ／ " + esc(foe.name) + "の特性：" + esc(traitLabels(foe).join("・")) + "</p>" +
-          (KEY_SKILL[slugOf(foe.en)] ? '<p class="vs-note">注意すべき相手のキースキル：' + esc(KEY_SKILL[slugOf(foe.en)]) + "</p>" : "") +
+          (KEY_SKILL[slugOf(foe.en)] ? '<div class="vs-key-skill" role="note" aria-label="注意すべき相手のキースキル"><span class="vs-key-skill-badge">要警戒</span><div class="vs-key-skill-body"><div class="vs-key-skill-label">注意すべき相手のキースキル</div><div class="vs-key-skill-text">' + esc(KEY_SKILL[slugOf(foe.en)]) + "</div></div></div>" : "") +
           "<p>" + esc(why) + "</p>" +
           '<div class="vs-cols">' +
             '<div class="vs-card"><h3>立ち回り</h3><p class="vs-note">' + esc(playNote) + "</p>" +
