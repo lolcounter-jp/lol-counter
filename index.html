@@ -5144,6 +5144,15 @@
       renderVersus();
       setView(state.tab, false);
     </script>
+  <script>
+    /* utm_source=youtube は参照元の「YouTube」表示に混ざって切り分けられないため、
+       紹介動画からの流入だけ youtube_intro として記録する（他の utm_source はそのまま） */
+    window.goatcounter = { referrer: function () {
+      var q = new URLSearchParams(location.search).get("utm_source");
+      if (q === "youtube") return "youtube_intro";
+      return q || document.referrer;
+    } };
+  </script>
   <script data-goatcounter="https://totoworks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
