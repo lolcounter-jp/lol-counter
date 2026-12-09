@@ -518,14 +518,16 @@
         <h2>パッチごとの更新履歴</h2>
         <p class="sub">対面チェックの特性・コアアイテム・ルーン／スペル推奨などが、どのパッチを基準にしているかの記録です。</p>
         <div class="patch-entry">
-          <h3>パッチ26.24（2026年12月9日配信予定）</h3>
+          <h3>パッチ26.24（現在の基準）</h3>
           <ul>
-            <li>まだ反映前です。公式パッチノートを確認したうえで、特性分類・コアアイテム・推奨内容を見直す予定です。</li>
-            <li>プレビュー段階の変更や数値は、確定情報として掲載していません。</li>
+            <li>2026年12月9日：公式パッチノートを確認し、対面チェックの基準をパッチ26.24に更新しました。</li>
+            <li>アイテムの変更は「アイスボーン ガントレット」のスキルヘイストが15から20への強化のみで、アイテムの追加・削除はありませんでした。ルーンとサモナースペルにも変更はありません。</li>
+            <li>チャンピオン17体の調整はいずれも数値の変更で、射程・ポーク・エンゲージ・スケーリング等の特性分類や、コアアイテム・ルーン／スペルの推奨を変える内容ではありませんでした。そのため推奨内容は据え置いています。</li>
+            <li>勝率などの数値は掲載していません。</li>
           </ul>
         </div>
         <div class="patch-entry">
-          <h3>パッチ26.23（現在の基準）</h3>
+          <h3>パッチ26.23</h3>
           <ul>
             <li>2026年12月8日：対面チェックに、ルーン・サモナースペルの推奨、序盤の買い物（スタートアイテム）、相手のパワースパイク時期の表示を追加しました。</li>
             <li>同日：特性推定（射程・ポーク・エンゲージ・スケーリング等）、対面関係なしのコアアイテム、注意すべきキースキルの表示を追加しました。</li>
@@ -4534,7 +4536,7 @@
       var CC_CHAMPS = {alistar:1,amumu:1,anivia:1,annie:1,ashe:1,azir:1,bard:1,blitzcrank:1,braum:1,camille:1,cassiopeia:1,chogath:1,diana:1,elise:1,fiddlesticks:1,galio:1,gnar:1,gragas:1,hecarim:1,irelia:1,ivern:1,janna:1,jarvaniv:1,karma:1,leona:1,lillia:1,lissandra:1,lulu:1,lux:1,malphite:1,malzahar:1,maokai:1,morgana:1,nami:1,nautilus:1,neeko:1,nunuwillump:1,orianna:1,ornn:1,pantheon:1,poppy:1,pyke:1,rakan:1,rammus:1,rell:1,renataglasc:1,renekton:1,riven:1,sejuani:1,seraphine:1,sett:1,shen:1,sion:1,skarner:1,sona:1,soraka:1,swain:1,syndra:1,tahmkench:1,taliyah:1,taric:1,thresh:1,tristana:1,twistedfate:1,udyr:1,urgot:1,varus:1,veigar:1,velkoz:1,vex:1,vi:1,viktor:1,volibear:1,warwick:1,wukong:1,xerath:1,xinzhao:1,yasuo:1,yone:1,yorick:1,zac:1,ziggs:1,zilean:1,zoe:1,zyra:1};
 
       /* ===== 特性データ（相性リスト外の推定・立ち回り生成用） =====
-         パッチ26.23時点の一般的なチャンピオン特性を基にした分類。
+         パッチ26.24時点の一般的なチャンピオン特性を基にした分類。
          勝率などの数値は使わず、射程・ポーク・エンゲージ・スケーリング等の
          質的な特性だけで「やや有利／ややきつい」を推定する。 */
       function slugSet(str){ var o={}; str.split(" ").forEach(function(k){ if(k) o[k]=1; }); return o; }
@@ -4623,7 +4625,7 @@
         qiyana:"壁際のウルト", naafiri:"群れの突進", locke:"機動力とバースト", zaahen:"蘇生パッシブと持続戦闘の回復"
       };
       /* コアアイテム（対面関係なしに積むべき土台）。個別指定がない場合は
-         アーキタイプから自動で決まる。アイテム名はパッチ26.23で存在するもののみ。 */
+         アーキタイプから自動で決まる。アイテム名はパッチ26.24で存在するもののみ。 */
       var CORE_ITEMS = {
         darius:["トリニティ フォース","ステラックの篭手"], garen:["ストライドブレイカー","デス ダンス"],
         renekton:["ブラック クリーバー","ステラックの篭手"], camille:["トリニティ フォース","ラヴァナス ハイドラ"],
@@ -4817,7 +4819,7 @@
       }
 
       /* ===== ルーン・スペル／スタートアイテム／パワースパイク =====
-         パッチ26.23で存在する名称のみ使用。特性とロールからの一般的な推奨で、
+         パッチ26.24で存在する名称のみ使用。特性とロールからの一般的な推奨で、
          勝率などの数値は使わない。 */
       function versusRole(me) {
         if (typeof vsLane !== "undefined" && ["top","jg","mid","adc","sup"].indexOf(vsLane) !== -1) return vsLane;
