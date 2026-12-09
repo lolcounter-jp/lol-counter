@@ -5147,11 +5147,21 @@
   <script>
     /* utm_source=youtube は参照元の「YouTube」表示に混ざって切り分けられないため、
        紹介動画からの流入だけ youtube_intro として記録する（他の utm_source はそのまま） */
-    window.goatcounter = { referrer: function () {
-      var q = new URLSearchParams(location.search).get("utm_source");
-      if (q === "youtube") return "youtube_intro";
-      return q || document.referrer;
-    } };
+    window.goatcounter = {
+      /* utm_* をパスから除かないと、GoatCounter側が utm_source を参照元に
+         変換してしまい youtube_intro に置き換えられないため除去する */
+      path: function () {
+        var p = new URLSearchParams(location.search);
+        ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) { p.delete(k); });
+        var qs = p.toString();
+        return location.pathname + (qs ? "?" + qs : "");
+      },
+      referrer: function () {
+        var q = new URLSearchParams(location.search).get("utm_source");
+        if (q === "youtube") return "youtube_intro";
+        return q || document.referrer;
+      }
+    };
   </script>
   <script data-goatcounter="https://totoworks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
